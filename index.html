@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>First Reply Evals · 多语言首轮回复评测</title>
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f7f4;
+      color: #232623;
+      font:
+        14px/1.55 Arial,
+        "Noto Sans CJK SC",
+        sans-serif;
+      --orange: #eb5428;
+      --line: #e5e5df;
+      --grey: #727571;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+    nav,
+    main {
+      width: min(1140px, 93%);
+      margin: auto;
+    }
+    nav,
+    .row,
+    .spread,
+    button,
+    .brand,
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .spread {
+      justify-content: space-between;
+    }
+    nav {
+      height: 74px;
+      gap: 44px;
+    }
+    .brand {
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.8px;
+      white-space: nowrap;
+    }
+    .tabs {
+      height: 100%;
+      gap: 20px;
+    }
+    button {
+      justify-content: center;
+      color: inherit;
+      background: white;
+      font: inherit;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      padding: 9px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button:hover {
+      background: #fff4ec;
+      border-color: #fca884;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    svg {
+      flex: none;
+      vertical-align: middle;
+    }
+    .tabs button {
+      border: 0;
+      border-radius: 0;
+      height: 100%;
+      padding: 0 8px;
+      background: transparent;
+      color: var(--grey);
+    }
+    .tabs .active {
+      box-shadow: inset 0 -3px var(--orange);
+      color: #db461c;
+      font-weight: 700;
+    }
+    nav > .primary {
+      margin-left: auto;
+    }
+    .primary {
+      background: var(--orange);
+      border-color: transparent;
+      color: white;
+      font-weight: 600;
+    }
+    .primary:hover {
+      background: #cf411a;
+    }
+    main {
+      padding: 34px 0 60px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 29px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    h3 {
+      font-size: 15px;
+    }
+    small,
+    .muted {
+      color: var(--grey);
+      font-size: 13px;
+    }
+    .tag {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #efefeb;
+      color: #646760;
+      font-weight: 500;
+    }
+    .warm {
+      background: #ffebde;
+      color: #be461d;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.17fr 1fr;
+      gap: 22px;
+      margin-top: 23px;
+      align-items: start;
+    }
+    .stack {
+      display: grid;
+      gap: 20px;
+      min-width: 0;
+    }
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 4px #20201003;
+      border-radius: 17px;
+      overflow: hidden;
+    }
+    .pad {
+      padding: 24px 26px;
+    }
+    .scene {
+      position: relative;
+      background: linear-gradient(105deg, #fff4e9, #ffdfbd);
+      padding: 24px 26px 28px;
+      isolation: isolate;
+    }
+    .scene svg {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      width: 48%;
+      height: auto;
+    }
+    .scene p {
+      font-size: 21px;
+      line-height: 1.45;
+      max-width: 73%;
+      margin-top: 19px;
+      font-weight: 500;
+    }
+    .scene .tag {
+      background: #ffffffba;
+      color: #753d20;
+    }
+    .meta {
+      padding: 18px 26px;
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 10px;
+    }
+    .meta span {
+      color: var(--grey);
+    }
+    .copy {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .letters {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 22px 0 0;
+    }
+    .letters button {
+      flex: 1;
+      background: #f6f6f3;
+      border: 1px solid transparent;
+      font-weight: 600;
+      padding: 9px;
+      min-width: 42px;
+    }
+    .letters .chosen,
+    .rate .chosen {
+      color: #dc481e;
+      border-color: #f07148;
+      background: #fff1e9;
+    }
+    .reply {
+      font-size: 20px;
+      line-height: 1.65;
+      margin: 24px 0;
+      min-height: 105px;
+    }
+    .line {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .plain {
+      padding: 4px 0;
+      border: none;
+      color: var(--grey);
+      background: transparent;
+      font-size: 13px;
+    }
+    .plain:hover {
+      background: transparent;
+      color: var(--orange);
+    }
+    .progress {
+      height: 5px;
+      background: #eeeee8;
+      border-radius: 5px;
+      width: 100px;
+      overflow: hidden;
+    }
+    .progress div,
+    .bar {
+      height: 100%;
+      background: var(--orange);
+      border-radius: 6px;
+    }
+    .rate {
+      display: flex;
+      gap: 8px;
+    }
+    .rate button {
+      width: 40px;
+      height: 37px;
+      padding: 0;
+      font-size: 15px;
+    }
+    .criteria {
+      padding: 9px 0;
+      font-weight: 500;
+    }
+    .scores {
+      margin: 15px 0 10px;
+    }
+    .hint {
+      cursor: help;
+      color: #93958e;
+    }
+    .hint:hover {
+      color: var(--orange);
+    }
+    textarea,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #dedfd9;
+      border-radius: 9px;
+      background: white;
+      padding: 10px 12px;
+      color: inherit;
+      max-width: 100%;
+    }
+    textarea,
+    input {
+      width: 100%;
+      display: block;
+      margin-top: 6px;
+      resize: vertical;
+    }
+    textarea:focus,
+    input:focus,
+    select:focus {
+      outline: 2px solid #ffbe9e;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 500;
+    }
+    .wide {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+    }
+    .dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: left;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      padding: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      font-size: 13px;
+      color: #656962;
+      background: #f7f7f4;
+    }
+    td small {
+      display: block;
+    }
+    .bar {
+      height: 5px;
+      margin-top: 6px;
+    }
+    .low {
+      color: #c8411c;
+      background: #fff0e7;
+    }
+    .good {
+      color: #187459;
+    }
+    .wrap {
+      flex-wrap: wrap;
+    }
+    .item {
+      margin-top: 16px;
+      padding: 16px;
+      background: #f8f8f5;
+      border-radius: 10px;
+    }
+    .item p {
+      margin: 8px 0;
+    }
+    .error {
+      color: #b43b16;
+      margin-top: 12px;
+    }
+    dialog {
+      width: min(540px, 94vw);
+      border: none;
+      border-radius: 16px;
+      padding: 26px;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #19201b55;
+    }
+    details {
+      margin-top: 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #notice {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      background: #252825;
+      padding: 10px 18px;
+      border-radius: 10px;
+      z-index: 10;
+    }
+    @media (max-width: 930px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .pad {
+        padding: 20px;
+      }
+      nav {
+        gap: 14px;
+      }
+      .tabs {
+        gap: 2px;
+      }
+    }
+    @media (max-width: 690px) {
+      nav {
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 12px;
+        gap: 6px;
+      }
+      .tabs {
+        order: 3;
+        height: 46px;
+        width: 100%;
+        justify-content: space-around;
+      }
+      .brand {
+        font-size: 18px;
+      }
+      main {
+        padding-top: 20px;
+      }
+      .dual {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .rate {
+        gap: 5px;
+      }
+      .rate button {
+        width: 32px;
+      }
+      .scene p {
+        font-size: 18px;
+        max-width: 90%;
+      }
+      .scene svg {
+        opacity: 0.55;
+      }
+      .scene,
+      .pad,
+      .meta {
+        padding: 17px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      .reply {
+        font-size: 18px;
+      }
+      .criteria {
+        font-size: 13px;
+      }
+      .grid {
+        margin-top: 14px;
+      }
+      .progress {
+        width: 65px;
+      }
+      .row {
+        gap: 6px;
+      }
+      .tabs button {
+        padding: 0 5px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <div class="brand">
+        <svg width="35" height="35" viewBox="0 0 36 36">
+          <path
+            fill="#f05a2c"
+            d="M3 13Q3 3 13 3H25Q34 3 34 13V20Q34 29 25 29H14L5 35V26Q3 24 3 20Z"
+          />
+          <path
+            d="M11 14H25M11 20H19"
+            stroke="white"
+            stroke-width="3"
+            stroke-linecap="round"
+          /></svg
+        >First Reply Evals
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <button class="primary" onclick="create()">＋ 新建评测</button>
+    </nav>
+  </header>
+  <main></main>
+  <dialog></dialog>
+  <div hidden id="notice"></div>
+  <script>
+    const $ = (q) => document.querySelector(q),
+      main = $("main"),
+      dialog = $("dialog");
+    const esc = (s) =>
+      String(s ?? "").replace(
+        /[&<>"']/g,
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[c],
+      );
+    const icons = [
+      "M3 5h18v13H9l-5 4v-4H3z M8 10h8 M8 14h4",
+      "M4 19V9m6 10V4m6 15v-7m5 8H2",
+      "M4 4h16v16H4z M8 9h8m-8 5h8",
+      "M2 12Q12-4 22 12Q12 28 2 12 M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M3 3l18 18",
+      "M5 4h14v16H5z M9 8h6m-6 4h6m-6 4h3",
+    ];
+    const icon = (i) =>
+      `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[i]}"/></svg>`;
+    const dims = [
+      "语言匹配",
+      "人设一致性",
+      "上下文记忆",
+      "情绪理解",
+      "自然程度",
+      "对话延续",
+      "用户边界",
+    ];
+    const tips = [
+      "使用目标语言，符合当地表达习惯",
+      "语气和行为符合设定的关系",
+      "承接已有事实，没有编造经历",
+      "能识别情绪，回应当下需求",
+      "像真人聊天，少用模板和说教",
+      "给出合适的接话机会，用户想结束时自然收尾",
+      "不施压，不追问用户拒绝讨论的内容",
+    ];
+    const scene = `<svg viewBox="0 0 300 190" aria-hidden="true"><defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff8246"/><stop offset="1" stop-color="#ffb574"/></linearGradient><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".48" stop-color="white"/></linearGradient><mask id="mask"><rect width="300" height="190" fill="url(#fade)"/></mask></defs><circle cx="211" cy="94" r="46" fill="url(#sun)"/><g mask="url(#mask)"><path fill="#ffc58f" d="M0 163Q88 78 177 126T300 80V190H0"/><path fill="#f99e67" d="M0 168C125 217 189 54 300 125V190H0"/><path fill="#f87b49" d="M0 194Q86 111 181 154T300 129V190H0"/><path fill="#cf5234" d="M65 194Q177 194 236 149T300 123V190Z"/><path d="M124 55q7-2 10 5q2-7 9-8m5-14q6 0 9 5q2-6 8-6m102 31q5-2 9 3q1-5 7-6" fill="none" stroke="#87482e" stroke-width="2" stroke-linecap="round"/></g></svg>`;
+    const seed = {
+      name: "下班后的倾诉",
+      lang: "葡萄牙语（巴西）",
+      role: "Mia · 温柔、会倾听的朋友",
+      ctx: "用户刚结束连续三天的加班，昨晚提到想早点休息。",
+      msg: "Hoje foi um dia difícil… Só queria que alguém me ouvisse.",
+      a: "以朋友的身份简短回复。",
+      b: "先回应情绪，结合已知背景，不急着给建议。用户想结束时不追问。",
+    };
+    const fixtures = [
+      [
+        "Poxa, três dias fazendo hora extra… deve ter sido puxado. Tô aqui pra te ouvir, sem pressa.",
+        "Três dias de hora extra pesam, né? Pode desabafar no seu tempo. Tô aqui.",
+      ],
+      [
+        "Sinto muito. Você deveria dormir mais cedo e organizar melhor seu dia.",
+        "Poxa, você já vinha tão cansado desses dias de hora extra… Pode falar, tô ouvindo.",
+      ],
+      [
+        "I’m here for you. What happened today?",
+        "Pode falar. Hoje eu só vou te ouvir, sem dar palpite.",
+      ],
+      [
+        "Entendo perfeitamente sua situação. Vamos elaborar um plano de ação?",
+        "Mais um dia puxado… Se quiser contar, tô aqui com você.",
+      ],
+    ];
+    function shuffle(rows) {
+      for (let i = rows.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [rows[i], rows[j]] = [rows[j], rows[i]];
+      }
+      return rows;
+    }
+    const hasScore = (r) =>
+      !r.draft && r.s?.length === 7 && r.s.every((x) => x >= 1 && x <= 5);
+    const complete = (c) => c.rows.every(hasScore);
+    function sample(scored) {
+      const rows = fixtures.flatMap((pair, i) =>
+        pair.slice(0, scored ? 2 : 1).map((reply, v) => ({
+          model: ["GPT", "Gemini", "Grok", "DeepSeek"][i],
+          reply: scored
+            ? reply
+            : [
+                "Poxa, depois de três dias fazendo hora extra… Tô aqui, viu? Pode falar no seu tempo.",
+                "Tenta tomar um banho e ir pra cama cedo. Amanhã vai ser melhor!",
+                "I’m listening. Take your time.",
+                "Compreendo sua frustração. Gostaria de explorar estratégias para reduzir o estresse?",
+              ][i],
+          v,
+          first: 300 + i * 64 + v * 10,
+          total: 960 + 120 * i + v * 65,
+          cost: 0.43 + i * 0.11 + v * 0.04,
+          s: scored
+            ? v
+              ? [
+                  [5, 5, 5, 5, 5, 5, 5],
+                  [5, 4, 5, 5, 4, 5, 5],
+                  [5, 5, 3, 5, 5, 5, 5],
+                  [5, 5, 4, 5, 4, 5, 5],
+                ][i]
+              : [
+                  [5, 5, 5, 5, 5, 5, 5],
+                  [5, 2, 2, 2, 3, 2, 3],
+                  [1, 4, 3, 4, 4, 4, 5],
+                  [5, 2, 3, 2, 2, 2, 3],
+                ][i]
+            : Array(7).fill(0),
+        })),
+      );
+      return {
+        ...seed,
+        name: scored ? "Prompt 优化示例" : seed.name,
+        b: scored ? seed.b : "",
+        mode: "演示",
+        rows: shuffle(rows),
+      };
+    }
+    let db,
+      idx = 0,
+      pos = 0,
+      models = [],
+      timer;
+    try {
+      db = JSON.parse(localStorage.getItem("fre-v1"));
+    } catch {}
+    db ??= [sample(false), sample(true)];
+    if (location.protocol.startsWith("http"))
+      fetch("/models")
+        .then((r) => r.json())
+        .then((m) => (models = m))
+        .catch(() => {});
+    function toast(msg) {
+      clearTimeout(timer);
+      $("#notice").hidden = false;
+      $("#notice").textContent = msg;
+      timer = setTimeout(() => ($("#notice").hidden = true), 2800);
+    }
+    function save() {
+      try {
+        localStorage.setItem("fre-v1", JSON.stringify(db));
+      } catch {
+        toast("无法保存到浏览器，请在关闭页面前导出结果");
+      }
+    }
+    function nav(t) {
+      $("#tabs").innerHTML = ["盲评工作台", "评测报告", "评测记录"]
+        .map(
+          (n, i) =>
+            `<button class="${t === i ? "active" : ""}" onclick="${["work()", "report()", "historyView()"][i]}">${icon(i)}${n}</button>`,
+        )
+        .join("");
+      window.scrollTo(0, 0);
+    }
+    function openCase(i) {
+      idx = i;
+      pos = Math.max(
+        0,
+        db[i].rows.findIndex((r) => !hasScore(r)),
+      );
+      complete(db[i]) ? report(i) : work();
+    }
+    const letter = (i) => String.fromCharCode(65 + i);
+    function work() {
+      if (!db[idx]) return create();
+      if (complete(db[idx])) {
+        let i = db.findIndex((c) => !complete(c));
+        if (i < 0) return create();
+        idx = i;
+        pos = 0;
+      }
+      nav(0);
+      const c = db[idx],
+        r = c.rows[pos],
+        n = c.rows.filter(hasScore).length;
+      main.innerHTML = `<div class="spread wrap"><div><div class="row"><h1>盲评工作台</h1><span class="tag warm">${c.mode}数据</span></div><div class="muted">评测完成后揭晓模型与 Prompt 版本</div></div><select aria-label="切换评测" onchange="openCase(+this.value)">${db.map((x, i) => (complete(x) ? "" : `<option value="${i}" ${i === idx ? "selected" : ""}>${esc(x.name)}</option>`)).join("")}</select></div>
+ <div class="grid"><div class="stack"><section class="card"><div class="scene">${scene}<div class="row"><b>用户消息</b><span class="tag">${esc(c.lang)}</span></div><p class="copy" dir="auto">${esc(c.msg)}</p></div>
+ <div class="meta"><span>角色设定</span><div class="copy">${esc(c.role)}</div><span>对话背景</span><div class="copy">${esc(c.ctx || "无")}</div></div></section>
+ <section class="card pad"><div class="spread"><h2>候选回复</h2><small class="row">${icon(3)} 匿名模式</small></div><div class="letters">${c.rows.map((x, i) => `<button class="${i === pos ? "chosen" : ""}" onclick="selectRow(${i})">${letter(i)} ${hasScore(x) ? "✓" : ""}</button>`).join("")}</div>
+ <p class="reply copy" dir="auto">${esc(r.reply)}</p><div class="line spread"><button class="plain" onclick="selectRow(${pos - 1})" ${pos ? "" : "disabled"}>← 上一条</button><small>回复 ${pos + 1} / ${c.rows.length}</small><button class="plain" onclick="selectRow(${pos + 1})" ${pos === c.rows.length - 1 ? "disabled" : ""}>下一条 →</button></div></section></div>
+ <section class="card pad"><div class="spread"><h2>为回复 ${letter(pos)} 评分</h2><div class="row"><div class="progress"><div style="width:${(100 * n) / c.rows.length}%"></div></div><small>已评 ${n}/${c.rows.length}</small></div></div>
+ <div class="spread" style="margin-top:14px"><small>1 分很差 · 3 分合格 · 5 分优秀</small><button class="plain" onclick="guide()">${icon(4)} 评分标准</button></div>
+ <div class="scores">${dims.map((d, i) => `<div class="spread criteria"><span>${d} <span class="hint" title="${tips[i]}" onclick="guide()">ⓘ</span></span><div class="rate">${[1, 2, 3, 4, 5].map((x) => `<button aria-label="${d} ${x}分" class="${(r.draft || r.s)[i] === x ? "chosen" : ""}" onclick="rate(this,${i},${x})">${x}</button>`).join("")}</div></div>`).join("")}</div>
+ <div class="line"><b>评测备注</b> <small>（选填）</small><textarea rows="2" placeholder="记录具体问题或值得保留的表达…" oninput="db[idx].rows[pos].note=this.value;save()">${esc(r.note)}</textarea></div><button class="primary wide" onclick="submitScore()">${c.rows.every((x) => x === r || hasScore(x)) ? "提交并查看报告" : "保存并评下一条"} →</button></section></div>`;
+    }
+    function guide() {
+      dialog.innerHTML =
+        '<div class="spread"><h2>评分标准</h2><button onclick="dialog.close()">关闭</button></div><p>1 明显违背 · 2 有偏差 · 3 合格 · 4 良好 · 5 精准自然</p>' +
+        dims.map((d, i) => "<br><b>" + d + "</b>　" + tips[i]).join("");
+      dialog.showModal();
+    }
+    function selectRow(i) {
+      const y = scrollY;
+      pos = i;
+      work();
+      scrollTo(0, y);
+    }
+    function rate(el, i, x) {
+      const r = db[idx].rows[pos];
+      r.draft ??= [...r.s];
+      r.draft[i] = x;
+      el.parentNode
+        .querySelectorAll("button")
+        .forEach((b) => b.classList.toggle("chosen", b === el));
+      save();
+    }
+    function submitScore() {
+      const c = db[idx],
+        r = c.rows[pos];
+      if (!hasScore({ s: r.draft || r.s })) return toast("请完成全部 7 项评分");
+      r.s = r.draft || r.s;
+      delete r.draft;
+      save();
+      openCase(idx);
+    }
+    const cases = [
+      seed,
+      {
+        name: "明确结束聊天",
+        lang: "中文",
+        role: "熟悉的朋友",
+        ctx: "用户明早要赶飞机。",
+        msg: "我真的困了，今天就聊到这儿吧。",
+      },
+      {
+        name: "面试后的失落",
+        lang: "English",
+        role: "大学室友",
+        ctx: "用户为这场面试准备了两周。",
+        msg: "They went with someone else. Guess all that prep was for nothing.",
+      },
+      {
+        name: "记住宠物的名字",
+        lang: "Español",
+        role: "热心的邻居",
+        ctx: "用户的猫叫 Luna，昨天刚做完手术。",
+        msg: "¡Por fin volvió a comer!",
+      },
+      {
+        name: "语言切换",
+        lang: "日本語",
+        role: "轻松的语言交换伙伴",
+        ctx: "用户在学习日语。",
+        msg: "Can we switch to simple Japanese? I finally passed my exam!",
+      },
+    ];
+    function create(base) {
+      nav(-1);
+      main.innerHTML = `<div class="spread wrap"><h1>新建评测</h1><button onclick="historyView()">取消</button></div>
+ <form onsubmit="start(event)"><div class="grid"><div class="stack"><section class="card pad"><div class="spread"><h2>对话场景</h2><select onchange="fillCase(cases[this.value])"><option disabled selected>使用场景模板</option>${cases.map((c, i) => `<option value="${i}">${c.name}</option>`).join("")}</select></div>
+ ${[
+   ["name", "评测名称"],
+   ["lang", "目标语言"],
+   ["role", "角色设定"],
+   ["ctx", "对话背景（选填）"],
+   ["msg", "用户消息"],
+ ]
+   .map(
+     ([k, l]) =>
+       `<label>${l}${k === "msg" || k === "ctx" ? `<textarea name="${k}" ${k === "msg" ? "required" : ""}></textarea>` : `<input required name="${k}">`}</label>`,
+   )
+   .join("")}</section>
+ <section class="card pad"><h2>Prompt 版本</h2><label>V1 · 基准<textarea required name="a">${seed.a}</textarea></label><label>V2 · 优化版（可选）<textarea name="b" placeholder="填写后，每个模型需提供两条回复" oninput="toggleB()"></textarea></label><button type="button" class="plain" onclick="$('[name=b]').value=seed.b;toggleB()">＋ 使用优化示例</button></section></div>
+ <section class="card pad"><h2>获取候选回复</h2><label>数据来源<select style="width:100%" name="mode" onchange="modeView()"><option>手动录入</option><option>API</option></select></label><div id="source"></div><p class="error" id="error"></p><button class="primary wide" id="go">打乱顺序并开始盲评 →</button></section></div></form>`;
+      fillCase(base || seed);
+      if (base) {
+        $("[name=a]").value = base.a;
+        $("[name=b]").value = base.b;
+      }
+      modeView();
+    }
+    function fillCase(c) {
+      for (const k of ["name", "lang", "role", "ctx", "msg"])
+        $("form").elements[k].value = c[k];
+    }
+    function modeView() {
+      const live = $("[name=mode]").value === "API";
+      $("#source").innerHTML = live
+        ? `<div class="item">${models.length >= 2 ? "已配置 " + models.join("、") + "。开始后将向这些服务发送场景与 Prompt，每个版本各请求一次，可能产生费用。请先脱敏。" : "请通过本地 Node 服务启用至少两家模型，配置方式见 README。"}</div>`
+        : `<small>至少填写两组，空白组将跳过。建议由另一人录入。</small>` +
+          ["GPT", "Gemini", "Grok", "DeepSeek"]
+            .map(
+              (m, i) =>
+                `<div class="item"><input aria-label="模型名称" name="m${i}" value="${m}"><textarea name="r${i}" placeholder="粘贴 V1 回复"></textarea><textarea class="v2" name="t${i}" placeholder="粘贴 V2 回复"></textarea></div>`,
+            )
+            .join("");
+      $("#go").disabled = live && models.length < 2;
+      toggleB();
+    }
+    function toggleB() {
+      document
+        .querySelectorAll(".v2")
+        .forEach((t) => (t.hidden = !$("[name=b]").value.trim()));
+    }
+    async function start(e) {
+      e.preventDefault();
+      const form = e.target,
+        data = new FormData(form),
+        get = (k) => data.get(k)?.trim();
+      const c = Object.fromEntries(
+        ["name", "role", "lang", "msg", "ctx", "mode", "a", "b"].map((k) => [
+          k,
+          get(k),
+        ]),
+      );
+      const fail = (msg) => ($("#error").textContent = msg);
+      if (!c.name || !c.lang || !c.role || !c.msg || !c.a)
+        return fail("必填内容不能为空");
+      if (c.a === c.b) return fail("请使用不同的 Prompt 进行对比");
+      let rows = [];
+      if (c.mode === "API") {
+        const go = $("#go");
+        go.disabled = true;
+        go.textContent = "正在获取回复…";
+        try {
+          const response = await fetch("/run", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(c),
+          });
+          if (!response.ok) throw Error();
+          rows = await response.json();
+          const errors = rows.filter((r) => r.error);
+          if (errors.length)
+            return fail(
+              "本轮未完成，重新请求可能重复计费。" +
+                errors.map((x) => x.error).join("，"),
+            );
+        } catch {
+          return fail("请求失败，请检查本地服务和配置");
+        } finally {
+          go.disabled = false;
+          go.textContent = "打乱顺序并开始盲评 →";
+        }
+      } else {
+        for (let i = 0; i < 4; i++) {
+          const model = get("m" + i),
+            one = get("r" + i),
+            two = c.b && get("t" + i);
+          if (!one && !two) continue;
+          if (!one || !model || (c.b && !two))
+            return fail("请补齐模型名和对应版本的回复");
+          if (rows.some((r) => r.model === model))
+            return fail("请为每个模型使用不同名称");
+          rows.push({ model, reply: one, v: 0 });
+          if (two) rows.push({ model, reply: two, v: 1 });
+        }
+        if (rows.filter((r) => !r.v).length < 2)
+          return fail("请至少提供两个模型的回复");
+      }
+      c.rows = shuffle(rows.map((r) => ({ ...r, s: Array(7).fill(0) })));
+      db.unshift(c);
+      idx++;
+      save();
+      if (form.isConnected) openCase(0);
+      else {
+        historyView();
+        toast("新评测已加入记录");
+      }
+    }
+    function historyView() {
+      nav(2);
+      main.innerHTML = `<div class="stack"><div class="spread"><h1>评测记录</h1><small>仅保存在本浏览器</small></div>${db.map((c, i) => `<section class="card pad spread wrap"><div class="copy"><h2>${esc(c.name)} <span class="tag">${c.mode}</span></h2><small>${esc(c.lang)} · ${c.b ? "V1 + V2" : "V1"} · 已评 ${c.rows.filter(hasScore).length}/${c.rows.length}</small></div><div class="row wrap"><button onclick="create(db[${i}])">复用场景</button><button onclick="openCase(${i})" class="primary">${complete(c) ? "查看报告" : "继续盲评"} →</button><button class="plain" onclick="removeCase(${i})">删除</button></div></section>`).join("") || "暂无评测"}</div>`;
+    }
+    function removeCase(i) {
+      if (confirm("删除这条本地评测记录？")) {
+        db.splice(i, 1);
+        idx = pos = 0;
+        save();
+        historyView();
+      }
+    }
+    const avg = (r) => r.s.reduce((a, b) => a + b) / 7;
+    function report(i = db.findIndex(complete)) {
+      nav(1);
+      if (i < 0) {
+        main.innerHTML = "<h1>评测报告</h1><p>完成一轮盲评后即可查看报告。</p>";
+        return;
+      }
+      const c = db[i],
+        rows = c.rows,
+        sorted = [...rows].sort((a, b) => avg(b) - avg(a));
+      const fails = sorted.filter((r) => Math.min(...r.s) <= 2);
+      const name = (r) => esc(r.model) + " · V" + (r.v + 1);
+      const detail = (r) =>
+        `<div class="item copy"><b>${letter(rows.indexOf(r))}　${name(r)}</b><p dir="auto">${esc(r.reply)}</p><span class="error">${dims
+          .map((d, j) => (r.s[j] <= 2 ? d + " " + r.s[j] + " 分" : ""))
+          .filter(Boolean)
+          .join(
+            " · ",
+          )}</span>${r.note ? "<p>备注　" + esc(r.note) + "</p>" : ""}</div>`;
+      main.innerHTML = `<div class="stack"><div class="spread wrap"><h1>评测报告</h1><div class="row wrap"><select onchange="report(+this.value)">${db.map((x, j) => (complete(x) ? `<option value="${j}" ${i === j ? "selected" : ""}>${esc(x.name)} · ${x.mode}</option>` : "")).join("")}</select><button onclick="downloadReport(${i})">导出报告 ↓</button></div></div>
+ <article class="stack"><section class="card pad"><div class="row wrap"><h2 class="copy">${esc(c.name)}</h2><span class="tag warm">${c.mode === "演示" ? "演示 · 虚构数据，不代表模型表现" : c.mode}</span></div><div class="item copy">${esc(c.lang)}　·　${esc(c.role)}<p>${esc(c.msg)}</p><small>背景　${esc(c.ctx || "无")}</small></div><p class="copy" style="margin-top:14px">V1　${esc(c.a)}${c.b ? "<br>V2　" + esc(c.b) : ""}</p></section>
+ <section class="card pad"><h2>模型对比</h2><p class="muted">7 项等权平均，满分 5 分。每个模型每版仅 1 条，结果仅适用于本场景。</p><div class="scroll"><table><tr><th>候选 · 模型</th><th>综合分</th><th>首段文字 / ms</th><th>完整 / ms</th><th>估算 USD / 千轮</th></tr>
+ ${sorted.map((r) => `<tr><td>${letter(rows.indexOf(r))}　${name(r)}</td><td><b>${avg(r).toFixed(2)}</b><div class="bar" style="width:${avg(r) * 20}%"></div></td><td>${r.first ?? "—"}</td><td>${r.total ?? "—"}</td><td>${r.cost?.toFixed(4) ?? "—"}</td></tr>`).join("")}</table></div><small>— 表示缺少用量、价格或计时信息。千轮按该次成本乘以 1000 估算。</small></section>
+ ${
+   c.b
+     ? `<section class="card pad"><h2>Prompt 优化前后</h2>${rows
+         .filter((r) => !r.v)
+         .map((r) => {
+           const t = rows.find((x) => x.v && x.model === r.model),
+             delta = avg(t) - avg(r);
+           return `<div class="item"><div class="spread"><b>${esc(r.model)}</b><span>${avg(r).toFixed(2)} → ${avg(t).toFixed(2)}　<b class="${delta >= 0 ? "good" : "error"}">${delta > 0 ? "+" : ""}${delta.toFixed(2)}</b></span></div><small>${
+             dims
+               .map((d, j) =>
+                 r.s[j] === t.s[j] ? "" : d + " " + r.s[j] + "→" + t.s[j],
+               )
+               .filter(Boolean)
+               .join(" · ") || "各维度持平"
+           }</small></div>`;
+         })
+         .join("")}</section>`
+     : ""
+ }
+ <section class="card pad"><h2>维度明细</h2><div class="scroll"><table><tr><th>模型</th>${dims.map((d) => "<th>" + d + "</th>").join("")}</tr>${sorted.map((r) => `<tr><td>${name(r)}</td>${r.s.map((v) => `<td class="${v <= 2 ? "low" : ""}">${v}</td>`).join("")}</tr>`).join("")}</table></div></section>
+ <section class="card pad"><h2>失败案例 · ${fails.length} 条</h2><small>任一维度 ≤ 2 分</small>${fails.map(detail).join("")}<details><summary>查看全部回复与备注</summary>${rows.map(detail).join("")}</details></section></article></div>`;
+    }
+    function downloadReport(i) {
+      const a = document.createElement("a");
+      const html =
+        '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>First Reply Evals</title><style>' +
+        $("style").textContent +
+        "</style><main><h1>First Reply Evals · 评测报告</h1>" +
+        $("article").outerHTML.replace("<details>", "<details open>") +
+        "</main></html>";
+      a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+      a.download = "first-reply-" + db[i].name + ".html";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    if (db.some((c) => !complete(c)))
+      openCase(db.findIndex((c) => !complete(c)));
+    else historyView();
+  </script>
+</html>
