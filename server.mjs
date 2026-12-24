@@ -32,9 +32,9 @@ export async function generate(k, c, prompt, request = fetch) {
           role: "system",
           content: [
             prompt,
-            "角色：" + c.role,
-            "目标语言：" + c.lang,
-            "对话背景：" + c.ctx,
+            (c.ui === "en" ? "Persona: " : "角色：") + c.role,
+            (c.ui === "en" ? "Target language: " : "目标语言：") + c.lang,
+            (c.ui === "en" ? "Context: " : "对话背景：") + c.ctx,
           ].join("\n"),
         },
         { role: "user", content: c.msg },
@@ -150,7 +150,11 @@ if (
                 " " +
                 (v ? "V2" : "V1") +
                 " " +
-                (/^HTTP \d+$/.test(e.message) ? e.message : "超时或回复不完整"),
+                (/^HTTP \d+$/.test(e.message)
+                  ? e.message
+                  : c.ui === "en"
+                    ? "Timed out or incomplete reply"
+                    : "超时或回复不完整"),
             };
           }
         }),

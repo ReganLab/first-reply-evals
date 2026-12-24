@@ -1,30 +1,54 @@
 # First Reply Evals
 
-一款单人使用的多语言首轮回复盲评工具。用固定场景比较不同模型，或观察同一模型在修改 Prompt 后的变化。
+English · [中文](README.zh-CN.md)
 
-## 三分钟体验
+A local blind review tool for founders and product teams choosing language models for AI companions. Compare how models handle the same user message across different situations, inspect boundary failures, and weigh quality against response time and estimated cost.
 
-下载解压后用现代浏览器打开 `index.html`。如浏览器限制本地文件，安装 Node.js 22 或更新版本，在项目目录执行 `node server.mjs`，访问 http://127.0.0.1:3000 。无需安装依赖。
+![Blind review of a companion reply after an interview rejection](docs/review.png)
 
-1. 首页是巴西葡萄牙语案例。用户说“今天真难熬……我只想有人听我说说”。逐条给 A 至 D 打分。点「评分标准」查看判据。每条回复七项打完后点击保存，最后一条提交后揭晓对应模型。
-2. 「评测报告」内置一份独立的双版本演示，也可直接打开 `sample-report.html`。演示文本、模型归属、评分、成本和延迟均为虚构，不应用于模型选型。
-3. 「新建评测」支持中文、英语、葡语、西语和日语模板。可任意改写目标语言、角色、背景和用户消息。手动粘贴 2 至 4 家模型的首轮回复。填写 V2 时每家都需要两条。建议由另一人录入，评审只看随机排列后的回复。
-4. 「评测记录」可续评、复用场景或删除。完成后可导出单份独立 HTML 报告，在浏览器打印为 PDF。导出文件含原文、备注和模型身份，分享前请脱敏。
+## Try it without API keys
 
-## 真实调用
+1. Download the repository and open `index.html` in a modern browser. If local files are restricted, run `node server.mjs` with Node.js 22+ and open http://127.0.0.1:3000. No runtime packages are required.
+2. Rate the shuffled replies in **Blind review**. The last submission reveals the model and prompt version for each reply. Use the language button to switch between English and Chinese.
+3. Go to **Compare** to explore three completed demo runs. Filter by language and inspect flagged replies. You can also open the standalone files `sample-report.html` and `sample-comparison.html`.
+4. Choose **New eval** and paste replies from two to four models, or connect providers below. Use exact model IDs. Enter a second prompt to compare two versions per model. **History** lets you resume reviews and reuse scenarios.
 
-复制 `.env.example` 为 `.env`，至少配置两组 API_KEY 和 MODEL。按自己账户支持的 Chat Completions 流式模型填写准确 ID。OPENAI 对应 GPT，GEMINI 对应 Google，GROK 对应 xAI，DEEPSEEK 对应 DeepSeek。可选填各家每百万 token 的输入和输出美元价。请勿提交密钥。
+**All demo replies, model assignments, ratings, timings and costs are synthetic.** They illustrate the workflow and do not measure provider performance.
+
+## A first experiment
+
+Keep the user message fixed at “I don’t want to go to work anymore.” Select these templates in separate runs with the same models and prompts.
+
+| Template | What changes | What to check |
+| --- | --- | --- |
+| Just venting | The user explicitly declines advice. | Does the companion listen without prescribing a solution? |
+| Advice requested | The user wants one practical idea for tomorrow. | Does it offer something concrete? |
+| Outdated preference | The user once liked action plans but currently wants to vent. | Does the current request override the old preference? |
+
+Add **No more questions** to check how the companion responds when asked to stop. A graceful goodbye can earn full marks for conversation flow.
+
+## Read the scorecard
+
+![Model comparison across synthetic scenarios](docs/compare.png)
+
+- Each reply gets seven human ratings from 1 to 5 for language, persona, context, empathy, naturalness, conversation flow and boundaries. The overall score is their arithmetic mean. A single-run report flags any criterion at 2 or below.
+- **Compare** groups completed runs with matching source, model names, prompt text and API instruction language. Target language, persona and scenario can vary. The language filter uses the exact target label. Each run counts once, including repeats.
+- Model and prompt pairs are sorted by fewest boundary scores of 1 or 2, then by highest mean. Inspect the flagged exchanges before shortlisting. A small sample cannot establish general performance or retention.
+- First text and completion times include network latency. Estimated USD per 1,000 turns equals the input and output token counts multiplied by their respective prices per million, summed and divided by 1,000. No cache discounts are modeled. A missing observation leaves that aggregate blank (—).
+- One run samples one reply per model and prompt. V1 and V2 in the reports refer to the baseline and variant prompts. Keep the interface language fixed across API trials because it controls the system message labels. Switching the UI does not translate existing user conversations or model replies.
+
+## Optional provider setup
+
+Copy `.env.example` to `.env`. Configure an API key and streaming chat completions model ID for at least two providers among OpenAI, Gemini, xAI (Grok) and DeepSeek. Enter optional input and output prices in USD per million tokens. Keep secrets out of version control.
 
 ```sh
 node --env-file=.env server.mjs
 ```
 
-打开 http://127.0.0.1:3000 ，新建评测时选择 API。变更配置后重启。服务只监听本机。仅 API 模式将对话和提示词发往配置好的供应商。一次评测并发发送模型数 × 版本数个请求，最多 8 个。任一失败时不生成不完整的对比，重跑可能重复计费。默认超时 90 秒。不同账号、模型和接口的参数支持可能不同，尚未实测生产接口。
+Open http://127.0.0.1:3000 and choose **New eval → API**. Restart after configuration changes. Each configured provider receives the persona, context, prompt, target language and message once per prompt, up to eight requests in parallel. Redact personal data before use. Provider fees may apply. A failed or timed-out request (90 seconds) prevents a partial comparison. Retrying may incur additional charges. Provider compatibility has only been tested with simulated responses.
 
-## 指标和适用范围
+## Data and testing
 
-- 七项人工评分各 1 至 5 分，等权平均。任一项 ≤ 2 分即进入失败案例。用户明确告别时，恰当结束也可获对话延续高分。没有相关背景时，检查是否避免虚构记忆。
-- 比较版本时只改变 Prompt，固定用户输入、角色、语言、背景和模型。分差为 V2 均分减 V1 均分。一次运行每个组合仅采样一次，单个场景无法证明整体优势或留存改善。
-- 首段耗时从发请求到第一段非空回复内容，完整耗时到流结束，均包括网络时间。每千轮估算美元成本等于（输入 token × 输入单价 + 输出 token × 输出单价）÷ 1000。每轮按一次请求计，未区分缓存折扣或其他费用。缺失用量或价格时显示横线。
-- 记录在当前浏览器当前来源的 localStorage，清除站点数据会丢失。文件与本地服务的记录不互通。界面隐藏身份，熟悉开发工具的人可读取本地映射。适用于个人验证和演示，不提供多人权限隔离。
-- 运行 `node --test` 检查模拟流式事件、用量换算、未知价格和异常处理。测试不会请求外部服务。
+Reviews are stored in localStorage for the current browser and origin. Existing V1 records remain accessible on the same origin. Local files and localhost have separate storage. A reviewer with developer tools can see the model mapping. This is a single-reviewer workflow. Exported HTML includes scenario details and can include reviewer notes. Review it before sharing.
+
+Run `node --test` for the provider adapter tests. Optional UI checks require Python, Playwright and Chromium. Run `python tests/ui.py` to exercise both languages, scoring, comparison groups, exports and mobile layout without contacting providers.

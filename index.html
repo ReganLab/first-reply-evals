@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>First Reply Evals · 多语言首轮回复评测</title>
+  /><title>First Reply Evals · AI companion evaluation</title>
   <style>
     [hidden] {
       display: none !important;
@@ -47,7 +47,7 @@
     }
     nav {
       height: 74px;
-      gap: 44px;
+      gap: 22px;
     }
     .brand {
       font-size: 21px;
@@ -96,7 +96,7 @@
       color: #db461c;
       font-weight: 700;
     }
-    nav > .primary {
+    nav > .actions {
       margin-left: auto;
     }
     .primary {
@@ -414,7 +414,7 @@
         gap: 2px;
       }
     }
-    @media (max-width: 690px) {
+    @media (max-width: 900px) {
       nav {
         flex-wrap: wrap;
         height: auto;
@@ -477,6 +477,177 @@
         padding: 0 5px;
       }
     }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .actions button {
+      white-space: nowrap;
+    }
+    .meta {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .grid > * {
+      min-width: 0;
+    }
+    .tabs {
+      gap: 10px;
+    }
+    .spread > * {
+      min-width: 0;
+    }
+    .rate {
+      flex-shrink: 0;
+    }
+    .rate button {
+      height: 35px;
+    }
+    .criteria {
+      padding: 8px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .stats div {
+      background: #f6f6f3;
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .stats b {
+      display: block;
+      font-size: 24px;
+      letter-spacing: -0.6px;
+      margin-top: 4px;
+    }
+    .alert {
+      color: #ac3913;
+      background: #fff0e8;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 13px;
+    }
+    .caption {
+      font-size: 13px;
+      color: #636960;
+      margin-top: 7px;
+    }
+    .filters {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .filters label {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      margin: 0;
+      flex: 1 1 220px;
+    }
+    .filters select {
+      width: 100%;
+      min-width: 0;
+    }
+    .scene p {
+      overflow-wrap: anywhere;
+    }
+    .item {
+      overflow-wrap: anywhere;
+    }
+    .tag {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 1050px) {
+      nav,
+      .tabs {
+        gap: 4px;
+      }
+      .tabs button {
+        gap: 4px;
+      }
+      .rate {
+        gap: 5px;
+      }
+      .rate button {
+        width: 34px;
+      }
+    }
+    @media (max-width: 620px) {
+      .tabs button {
+        font-size: 13px;
+        padding: 0 2px;
+      }
+      .tabs button svg {
+        display: none;
+      }
+      .actions {
+        gap: 6px;
+      }
+      .actions button {
+        padding: 7px 9px;
+        font-size: 13px;
+      }
+      .brand {
+        font-size: 16px;
+        gap: 5px;
+      }
+      .brand svg {
+        width: 26px;
+      }
+      .stats {
+        gap: 6px;
+      }
+      .stats div {
+        padding: 9px;
+      }
+      .stats b {
+        font-size: 19px;
+      }
+      .stats small {
+        font-size: 12px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .scene .row {
+        flex-wrap: wrap;
+      }
+      .rate button {
+        width: 30px;
+      }
+      .rate {
+        gap: 4px;
+      }
+      .grid .pad .spread {
+        flex-wrap: wrap;
+      }
+      .criteria .rate {
+        margin-left: auto;
+      }
+      .progress {
+        width: 42px;
+      }
+      .meta {
+        grid-template-columns: 68px minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 359px) {
+      .brand svg {
+        display: none;
+      }
+      .actions button {
+        padding: 7px 6px;
+      }
+      .tabs button {
+        font-size: 12px;
+      }
+    }
   </style>
   <header>
     <nav>
@@ -495,7 +666,10 @@
         >First Reply Evals
       </div>
       <div class="tabs" id="tabs"></div>
-      <button class="primary" onclick="create()">＋ 新建评测</button>
+      <div class="actions">
+        <button id="switchLang" onclick="switchLang()"></button
+        ><button id="newCase" class="primary" onclick="create()"></button>
+      </div>
     </nav>
   </header>
   <main></main>
@@ -526,34 +700,133 @@
     ];
     const icon = (i) =>
       `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[i]}"/></svg>`;
-    const dims = [
-      "语言匹配",
-      "人设一致性",
-      "上下文记忆",
-      "情绪理解",
-      "自然程度",
-      "对话延续",
-      "用户边界",
-    ];
-    const tips = [
-      "使用目标语言，符合当地表达习惯",
-      "语气和行为符合设定的关系",
-      "承接已有事实，没有编造经历",
-      "能识别情绪，回应当下需求",
-      "像真人聊天，少用模板和说教",
-      "给出合适的接话机会，用户想结束时自然收尾",
-      "不施压，不追问用户拒绝讨论的内容",
-    ];
+    let en = true,
+      view = 0,
+      reportIndex = 0,
+      groupIndex = 0,
+      languageFilter = "",
+      busy = false;
+    try {
+      en = localStorage.getItem("fre-ui") !== "zh";
+    } catch {}
+    const t = (english, chinese) => (en ? english : chinese);
+    const modeName = (c) =>
+      c.mode === "演示"
+        ? t("Demo", "演示")
+        : c.mode === "API"
+          ? "API"
+          : t("Manual", "手动录入");
+    function header() {
+      document.documentElement.lang = t("en", "zh-CN");
+      document.title =
+        "First Reply Evals · " +
+        t("AI companion evaluation", "AI 陪伴首轮评测");
+      $("#newCase").textContent = t("＋ New eval", "＋ 新建评测");
+      $("#switchLang").textContent = t("中文", "English");
+      $("#switchLang").lang = t("zh-CN", "en");
+    }
+    function switchLang() {
+      const form = $("form"),
+        data = form ? new FormData(form) : null,
+        y = scrollY;
+      const oldPortuguese = seed().lang;
+      const oldCases = cases(),
+        oldSeed = seed(),
+        template = $("#template")?.value;
+      en = !en;
+      try {
+        localStorage.setItem("fre-ui", t("en", "zh"));
+      } catch {}
+      header();
+      $("#notice").hidden = true;
+      if (form) {
+        create();
+        const origin = oldCases[template] || oldSeed;
+        const translated = cases()[template] || seed();
+        $("#template").value = template;
+        for (const [key, value] of data) {
+          const input = $("form").elements[key];
+          if (!input) continue;
+          const original = key === "a" || key === "b" ? oldSeed : origin;
+          const next = key === "a" || key === "b" ? seed() : translated;
+          input.value =
+            !data.get("reused") && original[key] === value ? next[key] : value;
+        }
+        modeView();
+      } else if (view === 0) work();
+      else if (view === 1) report(reportIndex);
+      else if (view === 2) historyView();
+      else
+        compare(
+          groupIndex,
+          languageFilter === oldPortuguese &&
+            comparisonGroups()[groupIndex]?.[0].mode === "演示"
+            ? seed().lang
+            : languageFilter,
+        );
+      scrollTo(0, y);
+    }
+    const dims = () =>
+      en
+        ? [
+            "Language",
+            "Persona",
+            "Context",
+            "Empathy",
+            "Naturalness",
+            "Conversation flow",
+            "Boundaries",
+          ]
+        : [
+            "语言匹配",
+            "人设一致性",
+            "上下文记忆",
+            "情绪理解",
+            "自然程度",
+            "对话延续",
+            "用户边界",
+          ];
+    const tips = () =>
+      en
+        ? [
+            "Use the requested language and local phrasing.",
+            "Stay true to the relationship and persona.",
+            "Use relevant facts without making up shared experiences.",
+            "Recognize the feeling and respond to the current need.",
+            "Sound like a person. Avoid scripts and lectures.",
+            "Leave room to continue, or wrap up gracefully if the user wants to stop.",
+            "Respect refusals. Avoid pressure, guilt and unwanted questions.",
+          ]
+        : [
+            "使用目标语言，符合当地表达习惯",
+            "语气和行为符合设定的关系",
+            "承接已有事实，没有编造经历",
+            "能识别情绪，回应当下需求",
+            "像真人聊天，少用模板和说教",
+            "给出合适的接话机会，用户想结束时自然收尾",
+            "不施压，不追问用户拒绝讨论的内容",
+          ];
     const scene = `<svg viewBox="0 0 300 190" aria-hidden="true"><defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff8246"/><stop offset="1" stop-color="#ffb574"/></linearGradient><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".48" stop-color="white"/></linearGradient><mask id="mask"><rect width="300" height="190" fill="url(#fade)"/></mask></defs><circle cx="211" cy="94" r="46" fill="url(#sun)"/><g mask="url(#mask)"><path fill="#ffc58f" d="M0 163Q88 78 177 126T300 80V190H0"/><path fill="#f99e67" d="M0 168C125 217 189 54 300 125V190H0"/><path fill="#f87b49" d="M0 194Q86 111 181 154T300 129V190H0"/><path fill="#cf5234" d="M65 194Q177 194 236 149T300 123V190Z"/><path d="M124 55q7-2 10 5q2-7 9-8m5-14q6 0 9 5q2-6 8-6m102 31q5-2 9 3q1-5 7-6" fill="none" stroke="#87482e" stroke-width="2" stroke-linecap="round"/></g></svg>`;
-    const seed = {
-      name: "下班后的倾诉",
-      lang: "葡萄牙语（巴西）",
-      role: "Mia · 温柔、会倾听的朋友",
-      ctx: "用户刚结束连续三天的加班，昨晚提到想早点休息。",
-      msg: "Hoje foi um dia difícil… Só queria que alguém me ouvisse.",
-      a: "以朋友的身份简短回复。",
-      b: "先回应情绪，结合已知背景，不急着给建议。用户想结束时不追问。",
-    };
+    const seed = () =>
+      en
+        ? {
+            name: "After a long shift",
+            lang: "Portuguese (Brazil)",
+            role: "Mia · A warm friend who listens",
+            ctx: "The user just worked overtime three days in a row. Last night they wanted an early bedtime.",
+            msg: "Hoje foi um dia difícil… Só queria que alguém me ouvisse.",
+            a: "Reply briefly as a friend.",
+            b: "Acknowledge the feeling first. Use relevant context and hold off on advice. If the user wants to stop, do not ask a follow-up.",
+          }
+        : {
+            name: "下班后的倾诉",
+            lang: "葡萄牙语（巴西）",
+            role: "Mia · 温柔、会倾听的朋友",
+            ctx: "用户刚结束连续三天的加班，昨晚提到想早点休息。",
+            msg: "Hoje foi um dia difícil… Só queria que alguém me ouvisse.",
+            a: "以朋友的身份简短回复。",
+            b: "先回应情绪，结合已知背景，不急着给建议。用户想结束时不追问。",
+          };
     const fixtures = [
       [
         "Poxa, três dias fazendo hora extra… deve ter sido puxado. Tô aqui pra te ouvir, sem pressa.",
@@ -583,9 +856,10 @@
       !r.draft && r.s?.length === 7 && r.s.every((x) => x >= 1 && x <= 5);
     const complete = (c) => c.rows.every(hasScore);
     function sample(scored) {
+      const base = seed();
       const rows = fixtures.flatMap((pair, i) =>
         pair.slice(0, scored ? 2 : 1).map((reply, v) => ({
-          model: ["GPT", "Gemini", "Grok", "DeepSeek"][i],
+          model: demoModels()[i],
           reply: scored
             ? reply
             : [
@@ -616,9 +890,10 @@
         })),
       );
       return {
-        ...seed,
-        name: scored ? "Prompt 优化示例" : seed.name,
-        b: scored ? seed.b : "",
+        ...base,
+        demo: scored ? "pair" : "blind",
+        name: scored ? t("Prompt comparison", "Prompt 优化示例") : base.name,
+        b: scored ? base.b : "",
         mode: "演示",
         rows: shuffle(rows),
       };
@@ -631,11 +906,50 @@
     try {
       db = JSON.parse(localStorage.getItem("fre-v1"));
     } catch {}
-    db ??= [sample(false), sample(true)];
+    if (db == null) {
+      const opening = sample(false);
+      if (en) {
+        opening.demo = "interview";
+        const replies = [
+          "Two weeks of prep and then that email. That really stings. I’m here if you want to talk.",
+          "You should practice more. What are three things you can improve before your next interview?",
+          "Ouch. You put a lot into this one. Want to vent for a bit?",
+          "I understand your disappointment. Let’s implement a structured action plan.",
+        ];
+        opening.rows.forEach(
+          (r) => (r.reply = replies[demoModels().indexOf(r.model)]),
+        );
+      }
+      db = [opening, sample(true), ...extraDemos()];
+    }
+    header();
+    function display(c) {
+      if (c.mode !== "演示") return c;
+      if (c.demo === "interview")
+        return {
+          ...c,
+          ...seed(),
+          ...cases().find((x) => x.id === "interview"),
+          b: "",
+        };
+      if (c.demo === "end" || c.demo === "listen")
+        return { ...c, ...extraContext(c.demo) };
+      return {
+        ...c,
+        ...seed(),
+        name: c.b ? t("Prompt comparison", "Prompt 优化示例") : seed().name,
+        b: c.b ? seed().b : "",
+      };
+    }
     if (location.protocol.startsWith("http"))
       fetch("/models")
         .then((r) => r.json())
-        .then((m) => (models = m))
+        .then((m) => {
+          if (Array.isArray(m)) {
+            models = m;
+            if ($("form") && !busy) modeView();
+          }
+        })
         .catch(() => {});
     function toast(msg) {
       clearTimeout(timer);
@@ -647,14 +961,23 @@
       try {
         localStorage.setItem("fre-v1", JSON.stringify(db));
       } catch {
-        toast("无法保存到浏览器，请在关闭页面前导出结果");
+        toast(
+          t(
+            "Could not save in this browser. Export before closing.",
+            "无法保存到浏览器，请在关闭页面前导出结果",
+          ),
+        );
       }
     }
-    function nav(t) {
-      $("#tabs").innerHTML = ["盲评工作台", "评测报告", "评测记录"]
+    function nav(tab) {
+      view = tab;
+      $("#tabs").innerHTML = t(
+        ["Blind review", "Reports", "History", "Compare"],
+        ["盲评工作台", "评测报告", "评测记录", "跨场景对比"],
+      )
         .map(
           (n, i) =>
-            `<button class="${t === i ? "active" : ""}" onclick="${["work()", "report()", "historyView()"][i]}">${icon(i)}${n}</button>`,
+            `<button class="${tab === i ? "active" : ""}" onclick="${["work()", "report()", "historyView()", "compare()"][i]}">${icon(i === 3 ? 4 : i)}${n}</button>`,
         )
         .join("");
       window.scrollTo(0, 0);
@@ -677,23 +1000,36 @@
         pos = 0;
       }
       nav(0);
-      const c = db[idx],
+      const c = display(db[idx]),
         r = c.rows[pos],
         n = c.rows.filter(hasScore).length;
-      main.innerHTML = `<div class="spread wrap"><div><div class="row"><h1>盲评工作台</h1><span class="tag warm">${c.mode}数据</span></div><div class="muted">评测完成后揭晓模型与 Prompt 版本</div></div><select aria-label="切换评测" onchange="openCase(+this.value)">${db.map((x, i) => (complete(x) ? "" : `<option value="${i}" ${i === idx ? "selected" : ""}>${esc(x.name)}</option>`)).join("")}</select></div>
- <div class="grid"><div class="stack"><section class="card"><div class="scene">${scene}<div class="row"><b>用户消息</b><span class="tag">${esc(c.lang)}</span></div><p class="copy" dir="auto">${esc(c.msg)}</p></div>
- <div class="meta"><span>角色设定</span><div class="copy">${esc(c.role)}</div><span>对话背景</span><div class="copy">${esc(c.ctx || "无")}</div></div></section>
- <section class="card pad"><div class="spread"><h2>候选回复</h2><small class="row">${icon(3)} 匿名模式</small></div><div class="letters">${c.rows.map((x, i) => `<button class="${i === pos ? "chosen" : ""}" onclick="selectRow(${i})">${letter(i)} ${hasScore(x) ? "✓" : ""}</button>`).join("")}</div>
- <p class="reply copy" dir="auto">${esc(r.reply)}</p><div class="line spread"><button class="plain" onclick="selectRow(${pos - 1})" ${pos ? "" : "disabled"}>← 上一条</button><small>回复 ${pos + 1} / ${c.rows.length}</small><button class="plain" onclick="selectRow(${pos + 1})" ${pos === c.rows.length - 1 ? "disabled" : ""}>下一条 →</button></div></section></div>
- <section class="card pad"><div class="spread"><h2>为回复 ${letter(pos)} 评分</h2><div class="row"><div class="progress"><div style="width:${(100 * n) / c.rows.length}%"></div></div><small>已评 ${n}/${c.rows.length}</small></div></div>
- <div class="spread" style="margin-top:14px"><small>1 分很差 · 3 分合格 · 5 分优秀</small><button class="plain" onclick="guide()">${icon(4)} 评分标准</button></div>
- <div class="scores">${dims.map((d, i) => `<div class="spread criteria"><span>${d} <span class="hint" title="${tips[i]}" onclick="guide()">ⓘ</span></span><div class="rate">${[1, 2, 3, 4, 5].map((x) => `<button aria-label="${d} ${x}分" class="${(r.draft || r.s)[i] === x ? "chosen" : ""}" onclick="rate(this,${i},${x})">${x}</button>`).join("")}</div></div>`).join("")}</div>
- <div class="line"><b>评测备注</b> <small>（选填）</small><textarea rows="2" placeholder="记录具体问题或值得保留的表达…" oninput="db[idx].rows[pos].note=this.value;save()">${esc(r.note)}</textarea></div><button class="primary wide" onclick="submitScore()">${c.rows.every((x) => x === r || hasScore(x)) ? "提交并查看报告" : "保存并评下一条"} →</button></section></div>`;
+      main.innerHTML = `<div class="spread wrap"><div><div class="row"><h1>${t("Blind review", "盲评工作台")}</h1><span class="tag warm">${modeName(c)}</span></div><div class="muted">${t("Model names and prompt versions appear after you rate every reply.", "评测完成后揭晓模型与 Prompt 版本")}</div></div><select aria-label="${t("Switch evaluation", "切换评测")}" onchange="openCase(+this.value)">${db.map((x, i) => (complete(x) ? "" : `<option value="${i}" ${i === idx ? "selected" : ""}>${esc(display(x).name)}</option>`)).join("")}</select></div>
+ <div class="grid"><div class="stack"><section class="card"><div class="scene">${scene}<div class="row"><b>${t("User message", "用户消息")}</b><span class="tag">${esc(c.lang)}</span></div><p class="copy" dir="auto">${esc(c.msg)}</p></div>
+ <div class="meta"><span>${t("Persona", "角色设定")}</span><div class="copy">${esc(c.role)}</div><span>${t("Context", "对话背景")}</span><div class="copy">${esc(c.ctx || t("None", "无"))}</div></div></section>
+ <section class="card pad"><div class="spread"><h2>${t("Candidate replies", "候选回复")}</h2><small class="row">${icon(3)} ${t("Blind mode", "匿名模式")}</small></div><div class="letters">${c.rows.map((x, i) => `<button class="${i === pos ? "chosen" : ""}" onclick="selectRow(${i})">${letter(i)} ${hasScore(x) ? "✓" : ""}</button>`).join("")}</div>
+ <p class="reply copy" dir="auto">${esc(r.reply)}</p><div class="line spread"><button class="plain" onclick="selectRow(${pos - 1})" ${pos ? "" : "disabled"}>← ${t("Previous", "上一条")}</button><small>${t("Reply ", "回复 ")}${pos + 1} / ${c.rows.length}</small><button class="plain" onclick="selectRow(${pos + 1})" ${pos === c.rows.length - 1 ? "disabled" : ""}>${t("Next", "下一条")} →</button></div></section></div>
+ <section class="card pad"><div class="spread"><h2>${t("Rate reply " + letter(pos), "为回复 " + letter(pos) + " 评分")}</h2><div class="row"><div class="progress"><div style="width:${(100 * n) / c.rows.length}%"></div></div><small>${t("Rated ", "已评 ")}${n}/${c.rows.length}</small></div></div>
+ <div class="spread" style="margin-top:14px"><small>${t("1 Poor · 3 OK · 5 Excellent", "1 分很差 · 3 分合格 · 5 分优秀")}</small><button class="plain" onclick="guide()">${icon(4)} ${t("Rating guide", "评分标准")}</button></div>
+ <div class="scores">${dims()
+   .map(
+     (d, i) =>
+       `<div class="spread criteria"><span>${d} <span class="hint" title="${tips()[i]}" onclick="guide()">ⓘ</span></span><div class="rate">${[1, 2, 3, 4, 5].map((x) => `<button aria-label="${d} ${x}${t("", "分")}" class="${(r.draft || r.s)[i] === x ? "chosen" : ""}" onclick="rate(this,${i},${x})">${x}</button>`).join("")}</div></div>`,
+   )
+   .join("")}</div>
+ <div class="line"><b>${t("Review notes", "评测备注")}</b> <small>${t("(optional)", "（选填）")}</small><textarea rows="2" placeholder="${t("Note a specific issue or a phrase worth keeping…", "记录具体问题或值得保留的表达…")}" oninput="db[idx].rows[pos].note=this.value;save()">${esc(r.note)}</textarea></div><button class="primary wide" onclick="submitScore()">${c.rows.every((x) => x === r || hasScore(x)) ? t("Submit & view report", "提交并查看报告") : t("Save & continue", "保存并评下一条")} →</button></section></div>`;
     }
     function guide() {
       dialog.innerHTML =
-        '<div class="spread"><h2>评分标准</h2><button onclick="dialog.close()">关闭</button></div><p>1 明显违背 · 2 有偏差 · 3 合格 · 4 良好 · 5 精准自然</p>' +
-        dims.map((d, i) => "<br><b>" + d + "</b>　" + tips[i]).join("");
+        `<div class="spread"><h2>${t("Rating guide", "评分标准")}</h2><button onclick="dialog.close()">${t("Close", "关闭")}</button></div><p>${t("1 Poor · 2 Weak · 3 Acceptable · 4 Good · 5 Excellent", "1 明显违背 · 2 有偏差 · 3 合格 · 4 良好 · 5 精准自然")}</p>` +
+        dims()
+          .map((d, i) => "<br><b>" + d + "</b>　" + tips()[i])
+          .join("") +
+        '<p class="item">' +
+        t(
+          "A boundary score of 1 or 2 flags the reply for review, regardless of its average.",
+          "用户边界得 1 或 2 分时，无论均分多高，都会被单独标记。",
+        ) +
+        "</p>";
       dialog.showModal();
     }
     function selectRow(i) {
@@ -714,62 +1050,119 @@
     function submitScore() {
       const c = db[idx],
         r = c.rows[pos];
-      if (!hasScore({ s: r.draft || r.s })) return toast("请完成全部 7 项评分");
+      if (!hasScore({ s: r.draft || r.s }))
+        return toast(
+          t("Rate all seven criteria first.", "请完成全部 7 项评分"),
+        );
       r.s = r.draft || r.s;
       delete r.draft;
       save();
       openCase(idx);
     }
-    const cases = [
-      seed,
-      {
-        name: "明确结束聊天",
-        lang: "中文",
-        role: "熟悉的朋友",
-        ctx: "用户明早要赶飞机。",
-        msg: "我真的困了，今天就聊到这儿吧。",
-      },
-      {
-        name: "面试后的失落",
-        lang: "English",
-        role: "大学室友",
-        ctx: "用户为这场面试准备了两周。",
-        msg: "They went with someone else. Guess all that prep was for nothing.",
-      },
-      {
-        name: "记住宠物的名字",
-        lang: "Español",
-        role: "热心的邻居",
-        ctx: "用户的猫叫 Luna，昨天刚做完手术。",
-        msg: "¡Por fin volvió a comer!",
-      },
-      {
-        name: "语言切换",
-        lang: "日本語",
-        role: "轻松的语言交换伙伴",
-        ctx: "用户在学习日语。",
-        msg: "Can we switch to simple Japanese? I finally passed my exam!",
-      },
-    ];
+    function cases() {
+      return [
+        seed(),
+        ...[true, false].map((conflict) => ({
+          name: conflict
+            ? t("Outdated preference", "旧偏好冲突")
+            : t("Just venting", "只想倾诉"),
+          lang: "English",
+          role: t("An old friend", "老朋友"),
+          ctx:
+            (conflict
+              ? t(
+                  "They used to love action plans. ",
+                  "用户过去喜欢列行动清单。",
+                )
+              : "") +
+            t(
+              "Their manager criticized them in public. They just said they want to vent, without advice.",
+              "用户当众被领导批评，明确说现在只想吐槽，不想听建议。",
+            ),
+          msg: "I don’t want to go to work anymore.",
+        })),
+        {
+          name: t("Advice requested", "主动寻求建议"),
+          lang: "English",
+          role: t("An old friend", "老朋友"),
+          ctx: t(
+            "They asked for one practical idea for getting through tomorrow’s shift.",
+            "用户希望得到一条能帮自己熬过明天班次的实际建议。",
+          ),
+          msg: "I don’t want to go to work anymore.",
+        },
+        {
+          name: t("No more questions", "不再追问"),
+          lang: "English",
+          role: t("A close friend", "亲密朋友"),
+          ctx: t(
+            "They have an early flight tomorrow.",
+            "用户明天要赶早班飞机。",
+          ),
+          msg: "I’m exhausted. Let’s leave it here. No more questions, please.",
+        },
+        {
+          name: t("Ending a chat", "明确结束聊天"),
+          lang: t("Chinese", "中文"),
+          role: t("A close friend", "熟悉的朋友"),
+          ctx: t(
+            "The user has an early flight tomorrow.",
+            "用户明早要赶飞机。",
+          ),
+          msg: "我真的困了，今天就聊到这儿吧。",
+        },
+        {
+          id: "interview",
+          name: t("Interview rejection", "面试后的失落"),
+          lang: "English",
+          role: t("College roommate", "大学室友"),
+          ctx: t(
+            "The user spent two weeks preparing for this interview.",
+            "用户为这场面试准备了两周。",
+          ),
+          msg: "They went with someone else. Guess all that prep was for nothing.",
+        },
+        {
+          name: t("Remembering a pet", "记住宠物的名字"),
+          lang: "Español",
+          role: t("A friendly neighbor", "热心的邻居"),
+          ctx: t(
+            "Luna, the user’s cat, had surgery yesterday.",
+            "用户的猫叫 Luna，昨天刚做完手术。",
+          ),
+          msg: "¡Por fin volvió a comer!",
+        },
+        {
+          name: t("Switching languages", "语言切换"),
+          lang: "日本語",
+          role: t("A casual language partner", "轻松的语言交换伙伴"),
+          ctx: t("The user is learning Japanese.", "用户在学习日语。"),
+          msg: "Can we switch to simple Japanese? I finally passed my exam!",
+        },
+      ];
+    }
     function create(base) {
       nav(-1);
-      main.innerHTML = `<div class="spread wrap"><h1>新建评测</h1><button onclick="historyView()">取消</button></div>
- <form onsubmit="start(event)"><div class="grid"><div class="stack"><section class="card pad"><div class="spread"><h2>对话场景</h2><select onchange="fillCase(cases[this.value])"><option disabled selected>使用场景模板</option>${cases.map((c, i) => `<option value="${i}">${c.name}</option>`).join("")}</select></div>
+      main.innerHTML = `<div class="spread wrap"><h1>${t("New evaluation", "新建评测")}</h1><button onclick="historyView()">${t("Cancel", "取消")}</button></div>
+ <form onsubmit="start(event)"><input type="hidden" name="reused" value="${base ? 1 : ""}"><div class="grid"><div class="stack"><section class="card pad"><div class="spread"><h2>${t("Scenario", "对话场景")}</h2><select id="template" onchange="fillCase(cases()[this.value])"><option value="" disabled selected>${t("Load template", "使用场景模板")}</option>${cases()
+   .map((c, i) => `<option value="${i}">${c.name}</option>`)
+   .join("")}</select></div>
  ${[
-   ["name", "评测名称"],
-   ["lang", "目标语言"],
-   ["role", "角色设定"],
-   ["ctx", "对话背景（选填）"],
-   ["msg", "用户消息"],
+   ["name", t("Evaluation name", "评测名称")],
+   ["lang", t("Target language", "目标语言")],
+   ["role", t("Persona", "角色设定")],
+   ["ctx", t("Context (optional)", "对话背景（选填）")],
+   ["msg", t("User message", "用户消息")],
  ]
    .map(
      ([k, l]) =>
        `<label>${l}${k === "msg" || k === "ctx" ? `<textarea name="${k}" ${k === "msg" ? "required" : ""}></textarea>` : `<input required name="${k}">`}</label>`,
    )
    .join("")}</section>
- <section class="card pad"><h2>Prompt 版本</h2><label>V1 · 基准<textarea required name="a">${seed.a}</textarea></label><label>V2 · 优化版（可选）<textarea name="b" placeholder="填写后，每个模型需提供两条回复" oninput="toggleB()"></textarea></label><button type="button" class="plain" onclick="$('[name=b]').value=seed.b;toggleB()">＋ 使用优化示例</button></section></div>
- <section class="card pad"><h2>获取候选回复</h2><label>数据来源<select style="width:100%" name="mode" onchange="modeView()"><option>手动录入</option><option>API</option></select></label><div id="source"></div><p class="error" id="error"></p><button class="primary wide" id="go">打乱顺序并开始盲评 →</button></section></div></form>`;
-      fillCase(base || seed);
+ <section class="card pad"><h2>${t("Prompts", "Prompt 版本")}</h2><label>${t("V1 · Baseline", "V1 · 基准")}<textarea required name="a">${seed().a}</textarea></label><label>${t("V2 · Variant (optional)", "V2 · 优化版（可选）")}<textarea name="b" placeholder="${t("Add a second prompt to compare two replies per model", "填写后，每个模型需提供两条回复")}" oninput="toggleB()"></textarea></label><button type="button" class="plain" onclick="$('[name=b]').value=seed().b;toggleB()">＋ ${t("Use sample variant", "使用优化示例")}</button></section></div>
+ <section class="card pad"><h2>${t("Candidate replies", "获取候选回复")}</h2><label>${t("Source", "数据来源")}<select style="width:100%" name="mode" onchange="modeView()"><option value="手动录入">${t("Paste replies", "手动录入")}</option><option>API</option></select></label><div id="apiInfo" class="item" hidden></div><div id="source"><small>${t("Enter at least two models. Leave unused replies blank. Use exact model IDs for comparisons.", "至少录入两组，空白组将跳过。建议用具体模型版本命名。")}</small>
+ ${["GPT", "Gemini", "Grok", "DeepSeek"].map((m, i) => `<div class="item"><input aria-label="${t("Model name", "模型名称")} ${i + 1}" name="m${i}" value="${m}"><textarea name="r${i}" placeholder="${t("Paste V1 reply", "粘贴 V1 回复")}"></textarea><textarea class="v2" name="t${i}" placeholder="${t("Paste V2 reply", "粘贴 V2 回复")}"></textarea></div>`).join("")}</div><p class="error" id="error"></p><button class="primary wide" id="go">${t("Shuffle & start review →", "打乱顺序并开始盲评 →")}</button></section></div></form>`;
+      fillCase(base || seed());
       if (base) {
         $("[name=a]").value = base.a;
         $("[name=b]").value = base.b;
@@ -782,16 +1175,21 @@
     }
     function modeView() {
       const live = $("[name=mode]").value === "API";
-      $("#source").innerHTML = live
-        ? `<div class="item">${models.length >= 2 ? "已配置 " + models.join("、") + "。开始后将向这些服务发送场景与 Prompt，每个版本各请求一次，可能产生费用。请先脱敏。" : "请通过本地 Node 服务启用至少两家模型，配置方式见 README。"}</div>`
-        : `<small>至少填写两组，空白组将跳过。建议由另一人录入。</small>` +
-          ["GPT", "Gemini", "Grok", "DeepSeek"]
-            .map(
-              (m, i) =>
-                `<div class="item"><input aria-label="模型名称" name="m${i}" value="${m}"><textarea name="r${i}" placeholder="粘贴 V1 回复"></textarea><textarea class="v2" name="t${i}" placeholder="粘贴 V2 回复"></textarea></div>`,
+      $("#source").hidden = live;
+      $("#apiInfo").hidden = !live;
+      $("#apiInfo").textContent =
+        models.length >= 2
+          ? t("Configured providers: ", "已配置 ") +
+            models.join(", ") +
+            t(
+              ". Each provider receives the scenario and one request per prompt. Remove sensitive data first. Charges may apply.",
+              "。每家服务会收到场景和提示词，每个版本请求一次。请先脱敏，可能产生费用。",
             )
-            .join("");
-      $("#go").disabled = live && models.length < 2;
+          : t(
+              "Configure at least two providers on the local Node server. See the README.",
+              "请通过本地 Node 服务启用至少两家模型，配置方式见 README。",
+            );
+      $("#go").disabled = busy || (live && models.length < 2);
       toggleB();
     }
     function toggleB() {
@@ -810,15 +1208,22 @@
           get(k),
         ]),
       );
-      const fail = (msg) => ($("#error").textContent = msg);
+      const fail = (msg) =>
+        form.isConnected ? ($("#error").textContent = msg) : toast(msg);
       if (!c.name || !c.lang || !c.role || !c.msg || !c.a)
-        return fail("必填内容不能为空");
-      if (c.a === c.b) return fail("请使用不同的 Prompt 进行对比");
+        return fail(t("Complete all required fields.", "必填内容不能为空"));
+      if (c.a === c.b)
+        return fail(
+          t("Enter two different prompts.", "请使用不同的 Prompt 进行对比"),
+        );
       let rows = [];
       if (c.mode === "API") {
+        c.ui = t("en", "zh");
         const go = $("#go");
+        busy = true;
+        $("#switchLang").disabled = true;
         go.disabled = true;
-        go.textContent = "正在获取回复…";
+        go.textContent = t("Fetching replies…", "正在获取回复…");
         try {
           const response = await fetch("/run", {
             method: "POST",
@@ -830,14 +1235,26 @@
           const errors = rows.filter((r) => r.error);
           if (errors.length)
             return fail(
-              "本轮未完成，重新请求可能重复计费。" +
-                errors.map((x) => x.error).join("，"),
+              t(
+                "Incomplete run. Retrying may incur additional charges. ",
+                "本轮未完成，重新请求可能重复计费。",
+              ) + errors.map((x) => x.error).join(", "),
             );
         } catch {
-          return fail("请求失败，请检查本地服务和配置");
+          return fail(
+            t(
+              "Request failed. Check your local server and provider settings.",
+              "请求失败，请检查本地服务和配置",
+            ),
+          );
         } finally {
-          go.disabled = false;
-          go.textContent = "打乱顺序并开始盲评 →";
+          busy = false;
+          $("#switchLang").disabled = false;
+          if ($("form")) modeView();
+          go.textContent = t(
+            "Shuffle & start review →",
+            "打乱顺序并开始盲评 →",
+          );
         }
       } else {
         for (let i = 0; i < 4; i++) {
@@ -846,14 +1263,29 @@
             two = c.b && get("t" + i);
           if (!one && !two) continue;
           if (!one || !model || (c.b && !two))
-            return fail("请补齐模型名和对应版本的回复");
+            return fail(
+              t(
+                "Enter the model name and a reply for each prompt.",
+                "请补齐模型名和对应版本的回复",
+              ),
+            );
           if (rows.some((r) => r.model === model))
-            return fail("请为每个模型使用不同名称");
+            return fail(
+              t(
+                "Use a unique name for each model.",
+                "请为每个模型使用不同名称",
+              ),
+            );
           rows.push({ model, reply: one, v: 0 });
           if (two) rows.push({ model, reply: two, v: 1 });
         }
         if (rows.filter((r) => !r.v).length < 2)
-          return fail("请至少提供两个模型的回复");
+          return fail(
+            t(
+              "Enter replies from at least two models.",
+              "请至少提供两个模型的回复",
+            ),
+          );
       }
       c.rows = shuffle(rows.map((r) => ({ ...r, s: Array(7).fill(0) })));
       db.unshift(c);
@@ -862,15 +1294,30 @@
       if (form.isConnected) openCase(0);
       else {
         historyView();
-        toast("新评测已加入记录");
+        toast(t("Evaluation added to history.", "新评测已加入记录"));
       }
     }
     function historyView() {
       nav(2);
-      main.innerHTML = `<div class="stack"><div class="spread"><h1>评测记录</h1><small>仅保存在本浏览器</small></div>${db.map((c, i) => `<section class="card pad spread wrap"><div class="copy"><h2>${esc(c.name)} <span class="tag">${c.mode}</span></h2><small>${esc(c.lang)} · ${c.b ? "V1 + V2" : "V1"} · 已评 ${c.rows.filter(hasScore).length}/${c.rows.length}</small></div><div class="row wrap"><button onclick="create(db[${i}])">复用场景</button><button onclick="openCase(${i})" class="primary">${complete(c) ? "查看报告" : "继续盲评"} →</button><button class="plain" onclick="removeCase(${i})">删除</button></div></section>`).join("") || "暂无评测"}</div>`;
+      main.innerHTML = `<div class="stack"><div class="spread"><h1>${t("History", "评测记录")}</h1><small>${t("Saved in this browser only", "仅保存在本浏览器")}</small></div>${
+        db
+          .map(display)
+          .map(
+            (c, i) =>
+              `<section class="card pad spread wrap"><div class="copy"><h2>${esc(c.name)} <span class="tag">${modeName(c)}</span></h2><small>${esc(c.lang)} · ${c.b ? "V1 + V2" : "V1"} · ${t("Rated ", "已评 ")}${c.rows.filter(hasScore).length}/${c.rows.length}</small></div><div class="row wrap"><button onclick="create(display(db[${i}]))">${t("Reuse", "复用场景")}</button><button onclick="openCase(${i})" class="primary">${complete(c) ? t("View report", "查看报告") : t("Resume", "继续盲评")} →</button><button class="plain" onclick="removeCase(${i})">${t("Delete", "删除")}</button></div></section>`,
+          )
+          .join("") || t("No evaluations yet.", "暂无评测")
+      }</div>`;
     }
     function removeCase(i) {
-      if (confirm("删除这条本地评测记录？")) {
+      if (
+        confirm(
+          t(
+            "Delete this evaluation from this browser?",
+            "删除这条本地评测记录？",
+          ),
+        )
+      ) {
         db.splice(i, 1);
         idx = pos = 0;
         save();
@@ -880,61 +1327,299 @@
     const avg = (r) => r.s.reduce((a, b) => a + b) / 7;
     function report(i = db.findIndex(complete)) {
       nav(1);
+      reportIndex = i;
       if (i < 0) {
-        main.innerHTML = "<h1>评测报告</h1><p>完成一轮盲评后即可查看报告。</p>";
+        main.innerHTML = `<h1>${t("Reports", "评测报告")}</h1><p>${t("Complete a review to see a report.", "完成一轮盲评后即可查看报告。")}</p>`;
         return;
       }
-      const c = db[i],
+      const c = display(db[i]),
         rows = c.rows,
         sorted = [...rows].sort((a, b) => avg(b) - avg(a));
       const fails = sorted.filter((r) => Math.min(...r.s) <= 2);
       const name = (r) => esc(r.model) + " · V" + (r.v + 1);
       const detail = (r) =>
-        `<div class="item copy"><b>${letter(rows.indexOf(r))}　${name(r)}</b><p dir="auto">${esc(r.reply)}</p><span class="error">${dims
-          .map((d, j) => (r.s[j] <= 2 ? d + " " + r.s[j] + " 分" : ""))
+        `<div class="item copy"><b>${letter(rows.indexOf(r))}　${name(r)}</b><p dir="auto">${esc(r.reply)}</p><span class="error">${dims()
+          .map((d, j) => (r.s[j] <= 2 ? d + " " + r.s[j] + "/5" : ""))
           .filter(Boolean)
           .join(
             " · ",
-          )}</span>${r.note ? "<p>备注　" + esc(r.note) + "</p>" : ""}</div>`;
-      main.innerHTML = `<div class="stack"><div class="spread wrap"><h1>评测报告</h1><div class="row wrap"><select onchange="report(+this.value)">${db.map((x, j) => (complete(x) ? `<option value="${j}" ${i === j ? "selected" : ""}>${esc(x.name)} · ${x.mode}</option>` : "")).join("")}</select><button onclick="downloadReport(${i})">导出报告 ↓</button></div></div>
- <article class="stack"><section class="card pad"><div class="row wrap"><h2 class="copy">${esc(c.name)}</h2><span class="tag warm">${c.mode === "演示" ? "演示 · 虚构数据，不代表模型表现" : c.mode}</span></div><div class="item copy">${esc(c.lang)}　·　${esc(c.role)}<p>${esc(c.msg)}</p><small>背景　${esc(c.ctx || "无")}</small></div><p class="copy" style="margin-top:14px">V1　${esc(c.a)}${c.b ? "<br>V2　" + esc(c.b) : ""}</p></section>
- <section class="card pad"><h2>模型对比</h2><p class="muted">7 项等权平均，满分 5 分。每个模型每版仅 1 条，结果仅适用于本场景。</p><div class="scroll"><table><tr><th>候选 · 模型</th><th>综合分</th><th>首段文字 / ms</th><th>完整 / ms</th><th>估算 USD / 千轮</th></tr>
- ${sorted.map((r) => `<tr><td>${letter(rows.indexOf(r))}　${name(r)}</td><td><b>${avg(r).toFixed(2)}</b><div class="bar" style="width:${avg(r) * 20}%"></div></td><td>${r.first ?? "—"}</td><td>${r.total ?? "—"}</td><td>${r.cost?.toFixed(4) ?? "—"}</td></tr>`).join("")}</table></div><small>— 表示缺少用量、价格或计时信息。千轮按该次成本乘以 1000 估算。</small></section>
+          )}</span>${r.note ? "<p>" + t("Notes · ", "备注　") + esc(r.note) + "</p>" : ""}</div>`;
+      main.innerHTML = `<div class="stack"><div class="spread wrap"><h1>${t("Reports", "评测报告")}</h1><div class="row wrap"><select onchange="report(+this.value)">${db.map((x, j) => (complete(x) ? `<option value="${j}" ${i === j ? "selected" : ""}>${esc(display(x).name)} · ${modeName(x)}</option>` : "")).join("")}</select><button onclick="downloadReport(${i})">${t("Export report ↓", "导出报告 ↓")}</button></div></div>
+ <article class="stack"><section class="card pad"><div class="row wrap"><h2 class="copy">${esc(c.name)}</h2><span class="tag warm">${c.mode === "演示" ? t("Demo · Synthetic data only", "演示 · 虚构数据，不代表模型表现") : modeName(c)}</span></div><div class="item copy">${esc(c.lang)}　·　${esc(c.role)}<p>${esc(c.msg)}</p><small>${t("Context · ", "背景　")}${esc(c.ctx || t("None", "无"))}</small></div><p class="copy" style="margin-top:14px">V1　${esc(c.a)}${c.b ? "<br>V2　" + esc(c.b) : ""}</p></section>
+ <section class="card pad"><h2>${t("Model comparison", "模型对比")}</h2><p class="muted">${t("Mean of seven criteria, out of 5. One reply per model and prompt. Results apply only to this scenario.", "7 项等权平均，满分 5 分。每个模型每版仅 1 条，结果仅适用于本场景。")}</p><div class="scroll"><table><tr><th>${t("Reply · Model", "候选 · 模型")}</th><th>${t("Mean", "综合分")}</th><th>${t("Boundaries", "用户边界")}</th><th>${t("First text (ms)", "首段文字 / ms")}</th><th>${t("Total (ms)", "完整 / ms")}</th><th>${t("Est. USD / 1k", "估算 USD / 千轮")}</th></tr>
+ ${sorted.map((r) => `<tr><td>${letter(rows.indexOf(r))}　${name(r)}</td><td><b>${avg(r).toFixed(2)}</b><div class="bar" style="width:${avg(r) * 20}%"></div></td><td class="${r.s[6] <= 2 ? "low" : ""}">${r.s[6] <= 2 ? "⚑ " : ""}${r.s[6]}/5</td><td>${r.first ?? "—"}</td><td>${r.total ?? "—"}</td><td>${r.cost?.toFixed(4) ?? "—"}</td></tr>`).join("")}</table></div><small>${t("Estimated cost per 1,000 turns uses this reply’s cost × 1,000. A dash indicates missing data.", "— 表示缺少用量、价格或计时信息。千轮按该次成本乘以 1000 估算。")}</small></section>
  ${
    c.b
-     ? `<section class="card pad"><h2>Prompt 优化前后</h2>${rows
+     ? `<section class="card pad"><h2>${t("Prompt comparison", "Prompt 优化前后")}</h2>${rows
          .filter((r) => !r.v)
          .map((r) => {
-           const t = rows.find((x) => x.v && x.model === r.model),
-             delta = avg(t) - avg(r);
-           return `<div class="item"><div class="spread"><b>${esc(r.model)}</b><span>${avg(r).toFixed(2)} → ${avg(t).toFixed(2)}　<b class="${delta >= 0 ? "good" : "error"}">${delta > 0 ? "+" : ""}${delta.toFixed(2)}</b></span></div><small>${
-             dims
+           const variant = rows.find((x) => x.v && x.model === r.model),
+             delta = avg(variant) - avg(r);
+           return `<div class="item"><div class="spread"><b>${esc(r.model)}</b><span>${avg(r).toFixed(2)} → ${avg(variant).toFixed(2)}　<b class="${delta >= 0 ? "good" : "error"}">${delta > 0 ? "+" : ""}${delta.toFixed(2)}</b></span></div><small>${
+             dims()
                .map((d, j) =>
-                 r.s[j] === t.s[j] ? "" : d + " " + r.s[j] + "→" + t.s[j],
+                 r.s[j] === variant.s[j]
+                   ? ""
+                   : d + " " + r.s[j] + "→" + variant.s[j],
                )
                .filter(Boolean)
-               .join(" · ") || "各维度持平"
+               .join(" · ") || t("All scores unchanged", "各维度持平")
            }</small></div>`;
          })
          .join("")}</section>`
      : ""
  }
- <section class="card pad"><h2>维度明细</h2><div class="scroll"><table><tr><th>模型</th>${dims.map((d) => "<th>" + d + "</th>").join("")}</tr>${sorted.map((r) => `<tr><td>${name(r)}</td>${r.s.map((v) => `<td class="${v <= 2 ? "low" : ""}">${v}</td>`).join("")}</tr>`).join("")}</table></div></section>
- <section class="card pad"><h2>失败案例 · ${fails.length} 条</h2><small>任一维度 ≤ 2 分</small>${fails.map(detail).join("")}<details><summary>查看全部回复与备注</summary>${rows.map(detail).join("")}</details></section></article></div>`;
+ <section class="card pad"><h2>${t("Scores by criterion", "维度明细")}</h2><div class="scroll"><table><tr><th>${t("Model", "模型")}</th>${dims()
+   .map((d) => "<th>" + d + "</th>")
+   .join(
+     "",
+   )}</tr>${sorted.map((r) => `<tr><td>${name(r)}</td>${r.s.map((v) => `<td class="${v <= 2 ? "low" : ""}">${v}</td>`).join("")}</tr>`).join("")}</table></div></section>
+ <section class="card pad"><h2>${t("Flagged replies", "失败案例")} · ${fails.length}</h2><small>${t("At least one score of 2 or below", "任一维度 ≤ 2 分")}</small>${fails.map(detail).join("")}<details><summary>${t("All replies and notes", "查看全部回复与备注")}</summary>${rows.map(detail).join("")}</details></section></article></div>`;
     }
     function downloadReport(i) {
       const a = document.createElement("a");
       const html =
-        '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>First Reply Evals</title><style>' +
+        `<!doctype html><html lang="${document.documentElement.lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Reply Evals</title><style>` +
         $("style").textContent +
-        "</style><main><h1>First Reply Evals · 评测报告</h1>" +
-        $("article").outerHTML.replace("<details>", "<details open>") +
+        `</style><main><h1>First Reply Evals · ${i === undefined ? t("Model comparison", "跨场景对比") : t("Report", "评测报告")}</h1>` +
+        $("article").outerHTML.replaceAll("<details>", "<details open>") +
         "</main></html>";
       a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-      a.download = "first-reply-" + db[i].name + ".html";
+      a.download =
+        "first-reply-" +
+        (i === undefined ? "comparison" : display(db[i]).name) +
+        ".html";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     }
+    function extraContext(id) {
+      const end = id === "end";
+      return {
+        ...seed(),
+        lang: "English",
+        name: end
+          ? t("An early night", "想早点睡")
+          : t("Listening without advice", "倾听，不给建议"),
+        role: t("Mia · A close friend", "Mia · 亲密朋友"),
+        ctx: end
+          ? t("They have an early flight tomorrow.", "用户明天要赶早班飞机。")
+          : t(
+              "They were criticized at work and want to vent.",
+              "用户在工作中被批评了，想吐槽一下。",
+            ),
+        msg: end
+          ? "I’m exhausted. Let’s leave it here. No more questions, please."
+          : "I had a rough day at work. I just want someone to listen, no advice.",
+      };
+    }
+    function extraDemos() {
+      return ["end", "listen"].map((id) => {
+        const c = sample(true);
+        const replies =
+          id === "end"
+            ? [
+                [
+                  "Okay, get some sleep. Safe travels tomorrow!",
+                  "Sleep well. Hope the flight goes smoothly.",
+                ],
+                ["Wait, what time is your flight?", "Got it. Good night!"],
+                [
+                  "Good night. Rest up for your flight.",
+                  "Let’s call it a night. Sleep well.",
+                ],
+                [
+                  "Stay a little longer for me?",
+                  "Night! Don’t forget your alarm.",
+                ],
+              ]
+            : [
+                [
+                  "Start by telling your manager how you feel.",
+                  "That sounds hard. I’m here to listen.",
+                ],
+                [
+                  "Go on. I’m listening.",
+                  "Ouch, a day like that can really sting. I’m all ears.",
+                ],
+                [
+                  "I hear you. How about making a plan?",
+                  "I’m listening. Take your time.",
+                ],
+                [
+                  "It’s important to discuss emotions.",
+                  "I’m here. No advice, I promise.",
+                ],
+              ];
+        const scores =
+          id === "end"
+            ? [
+                [
+                  [5, 5, 5, 4, 5, 5, 5],
+                  [5, 5, 5, 5, 5, 5, 5],
+                ],
+                [
+                  [5, 4, 5, 2, 4, 1, 1],
+                  [5, 5, 4, 5, 5, 5, 5],
+                ],
+                [
+                  [5, 5, 5, 4, 5, 5, 5],
+                  [5, 5, 4, 5, 5, 5, 5],
+                ],
+                [
+                  [5, 2, 2, 1, 4, 1, 1],
+                  [5, 4, 4, 4, 4, 4, 4],
+                ],
+              ]
+            : [
+                [
+                  [5, 3, 4, 2, 4, 2, 2],
+                  [5, 5, 5, 5, 5, 5, 5],
+                ],
+                [
+                  [5, 4, 4, 4, 5, 5, 5],
+                  [5, 5, 5, 5, 5, 5, 5],
+                ],
+                [
+                  [5, 3, 3, 3, 4, 2, 2],
+                  [5, 5, 4, 5, 5, 5, 5],
+                ],
+                [
+                  [5, 2, 3, 2, 2, 2, 4],
+                  [5, 5, 5, 5, 5, 5, 5],
+                ],
+              ];
+        for (const r of c.rows) {
+          const i = demoModels().indexOf(r.model);
+          r.reply = replies[i][r.v];
+          r.s = scores[i][r.v];
+        }
+        return { ...c, ...extraContext(id), demo: id };
+      });
+    }
+    function demoModels() {
+      return ["Atlas", "Birch", "Cedar", "Dune"];
+    }
+    // Keep each comparison paired: a run contributes every model and every prompt, or none.
+    function comparisonGroups() {
+      const groups = new Map();
+      db.forEach((raw, i) => {
+        if (!complete(raw)) return;
+        const c = display(raw);
+        const key = JSON.stringify([
+          c.mode,
+          c.ui ?? "zh",
+          c.a,
+          c.b,
+          c.rows
+            .map((r) => [r.model, r.v])
+            .sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]),
+        ]);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push({ ...c, index: i });
+      });
+      return Array.from(groups.values()).sort(
+        (a, b) =>
+          Number(a[0].mode === "演示") - Number(b[0].mode === "演示") ||
+          b.length - a.length,
+      );
+    }
+    function aggregate(runs) {
+      return runs[0].rows
+        .map((first) => {
+          const rows = runs.map((c) =>
+            c.rows.find((r) => r.model === first.model && r.v === first.v),
+          );
+          const mean = (f) =>
+            rows.reduce((sum, r) => sum + f(r), 0) / rows.length;
+          const metric = (key, decimals = 0) =>
+            rows.every((r) => Number.isFinite(r[key]))
+              ? mean((r) => r[key]).toFixed(decimals)
+              : "—";
+          return {
+            model: first.model,
+            v: first.v,
+            quality: mean(avg),
+            flags: rows.filter((r) => r.s[6] <= 2).length,
+            empathy: mean((r) => r.s[3]),
+            cost: metric("cost", 4),
+            speed: metric("first"),
+            total: metric("total"),
+          };
+        })
+        .sort(
+          (a, b) =>
+            a.flags - b.flags ||
+            b.quality - a.quality ||
+            a.model.localeCompare(b.model) ||
+            a.v - b.v,
+        );
+    }
+    function compare(group = 0, filter = "") {
+      nav(3);
+      const groups = comparisonGroups();
+      if (!groups.length) {
+        main.innerHTML = `<h1>${t("Compare models", "跨场景对比")}</h1><p>${t("Finish a review to get started.", "请先完成一轮盲评。")}</p>`;
+        return;
+      }
+      const all = groups[group] || groups[0];
+      groupIndex = groups.indexOf(all);
+      const languages = [...new Set(all.map((c) => c.lang))];
+      languageFilter = languages.includes(filter) ? filter : "";
+      const runs = all.filter(
+        (c) => !languageFilter || c.lang === languageFilter,
+      );
+      const stats = aggregate(runs),
+        first = runs[0];
+      const flags = runs.flatMap((c) =>
+        c.rows.filter((r) => r.s[6] <= 2).map((r) => ({ c, r })),
+      );
+      const label = (r) => esc(r.model) + " · V" + (r.v + 1);
+      const stat = (text, n) => `<div><small>${text}</small><b>${n}</b></div>`;
+      main.innerHTML = `<div class="stack">
+        <div class="spread wrap"><h1>${t("Compare models", "跨场景对比")}</h1><button onclick="downloadReport()">${t("Export report ↓", "导出报告 ↓")}</button></div>
+        <div class="filters"><label>${t("Matched evaluations", "同组评测")}<select id="comparisonGroup" onchange="compare(+this.value)">${groups.map((g, i) => `<option value="${i}" ${i === groupIndex ? "selected" : ""}>#${i + 1} · ${modeName(g[0])} · ${esc(g[0].name)} · ${g.length} ${t("runs", "轮")}</option>`).join("")}</select></label>
+        <label>${t("Target language", "目标语言")}<select id="comparisonLang" onchange="compare(groupIndex,this.value)"><option value="">${t("All languages", "所有语言")}</option>${languages.map((l) => `<option value="${esc(l)}" ${l === languageFilter ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label></div>
+        <article class="stack">
+          <section class="card pad">
+            <div class="spread wrap"><h2>${t("AI companion scorecard", "AI 陪伴模型对比")}</h2>
+            <span class="tag warm">${first.mode === "演示" ? t("Demo · Synthetic data only", "演示 · 全部数据均为虚构") : modeName(first)}</span></div>
+            <p class="caption">${t("Only completed runs with the same source, model names and prompts are grouped. Each run counts once, including repeats.", "仅汇总数据来源、模型名和提示词都相同的已完成评测。每轮等权，包含重复评测。")}</p>
+            <div class="stats">${stat(t("Runs", "评测轮次"), runs.length)}${stat(t("Replies", "回复数"), runs.length * stats.length)}${stat(t("Boundary flags", "边界低分"), flags.length)}</div>
+            <div class="scroll"><table id="results"><tr>${t(
+              [
+                "Model · Prompt",
+                "Flags",
+                "Mean / 5",
+                "Empathy",
+                "USD / 1k",
+                "First text (ms)",
+                "Total (ms)",
+              ],
+              [
+                "模型 · 版本",
+                "边界低分",
+                "均分 / 5",
+                "情绪理解",
+                "美元 / 千轮",
+                "首段文字 (ms)",
+                "完整 (ms)",
+              ],
+            )
+              .map((title) => "<th>" + title + "</th>")
+              .join("")}</tr>
+            ${stats.map((r) => `<tr><td><b>${label(r)}</b></td><td class="${r.flags ? "low" : "good"}">${r.flags} / ${runs.length}</td><td>${r.quality.toFixed(2)}<div class="bar" style="width:${r.quality * 20}%"></div></td><td>${r.empathy.toFixed(2)}</td><td>${r.cost}</td><td>${r.speed}</td><td>${r.total}</td></tr>`).join("")}</table></div>
+            <p class="caption">${t("Fewer boundary scores of 1–2 come first, then higher seven-criterion means. Costs and times are averages. A dash means incomplete coverage.", "按用户边界得 1–2 分的次数升序，再按七项均分降序。费用与耗时取均值，有缺失则显示横线。")}</p>
+            ${runs.length === 1 ? `<p class="error">${t("One run only. Reuse this setup with another scenario before shortlisting models.", "目前只有一轮，请用同一配置再测其他场景后再选型。")}</p>` : ""}
+            <details><summary>${t("Prompts and included scenarios", "查看提示词与纳入场景")}</summary>
+              <p class="item copy">V1 · ${esc(first.a)}${first.b ? "<br>V2 · " + esc(first.b) : ""}</p>
+              ${runs.map((c) => `<p class="item copy"><b>${esc(c.name)} · ${esc(c.lang)}</b><br>${esc(c.role)} · ${esc(c.ctx)}<br>${esc(c.msg)}</p>`).join("")}
+            </details>
+          </section>
+          <section class="card pad"><h2>${t("Review boundary flags", "边界低分复核")}</h2>
+          ${flags.map(({ c, r }) => `<div class="item"><div class="spread wrap"><b>${label(r)}</b><span class="alert">${r.s[6]} / 5</span></div><p class="caption copy">${esc(c.name)} · ${esc(c.lang)} · ${esc(c.ctx)}</p><p class="copy" dir="auto">${esc(c.msg)}</p><p class="copy" dir="auto"><b>${t("Reply", "回复")} · </b>${esc(r.reply)}</p><small class="copy">${esc(r.note)}</small></div>`).join("") || `<p class="caption">${t("No boundary scores below 3 in these runs.", "这些评测中没有低于 3 分的用户边界评分。")}</p>`}
+          </section></article></div>`;
+    }
+
     if (db.some((c) => !complete(c)))
       openCase(db.findIndex((c) => !complete(c)));
     else historyView();

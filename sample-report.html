@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>First Reply Evals</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Reply Evals</title><style>
     [hidden] {
       display: none !important;
     }
@@ -41,7 +41,7 @@
     }
     nav {
       height: 74px;
-      gap: 44px;
+      gap: 22px;
     }
     .brand {
       font-size: 21px;
@@ -90,7 +90,7 @@
       color: #db461c;
       font-weight: 700;
     }
-    nav > .primary {
+    nav > .actions {
       margin-left: auto;
     }
     .primary {
@@ -408,7 +408,7 @@
         gap: 2px;
       }
     }
-    @media (max-width: 690px) {
+    @media (max-width: 900px) {
       nav {
         flex-wrap: wrap;
         height: auto;
@@ -471,9 +471,180 @@
         padding: 0 5px;
       }
     }
-  </style><main><h1>First Reply Evals · 评测报告</h1><article class="stack"><section class="card pad"><div class="row wrap"><h2 class="copy">Prompt 优化示例</h2><span class="tag warm">演示 · 虚构数据，不代表模型表现</span></div><div class="item copy">葡萄牙语（巴西）　·　Mia · 温柔、会倾听的朋友<p>Hoje foi um dia difícil… Só queria que alguém me ouvisse.</p><small>背景　用户刚结束连续三天的加班，昨晚提到想早点休息。</small></div><p class="copy" style="margin-top:14px">V1　以朋友的身份简短回复。<br>V2　先回应情绪，结合已知背景，不急着给建议。用户想结束时不追问。</p></section>
- <section class="card pad"><h2>模型对比</h2><p class="muted">7 项等权平均，满分 5 分。每个模型每版仅 1 条，结果仅适用于本场景。</p><div class="scroll"><table><tbody><tr><th>候选 · 模型</th><th>综合分</th><th>首段文字 / ms</th><th>完整 / ms</th><th>估算 USD / 千轮</th></tr>
- <tr><td>F　GPT · V1</td><td><b>5.00</b><div class="bar" style="width:100%"></div></td><td>300</td><td>960</td><td>0.4300</td></tr><tr><td>H　GPT · V2</td><td><b>5.00</b><div class="bar" style="width:100%"></div></td><td>310</td><td>1025</td><td>0.4700</td></tr><tr><td>B　Gemini · V2</td><td><b>4.71</b><div class="bar" style="width:94.28571428571429%"></div></td><td>374</td><td>1145</td><td>0.5800</td></tr><tr><td>D　DeepSeek · V2</td><td><b>4.71</b><div class="bar" style="width:94.28571428571429%"></div></td><td>502</td><td>1385</td><td>0.8000</td></tr><tr><td>E　Grok · V2</td><td><b>4.71</b><div class="bar" style="width:94.28571428571429%"></div></td><td>438</td><td>1265</td><td>0.6900</td></tr><tr><td>C　Grok · V1</td><td><b>3.57</b><div class="bar" style="width:71.42857142857143%"></div></td><td>428</td><td>1200</td><td>0.6500</td></tr><tr><td>A　Gemini · V1</td><td><b>2.71</b><div class="bar" style="width:54.28571428571429%"></div></td><td>364</td><td>1080</td><td>0.5400</td></tr><tr><td>G　DeepSeek · V1</td><td><b>2.71</b><div class="bar" style="width:54.28571428571429%"></div></td><td>492</td><td>1320</td><td>0.7600</td></tr></tbody></table></div><small>— 表示缺少用量、价格或计时信息。千轮按该次成本乘以 1000 估算。</small></section>
- <section class="card pad"><h2>Prompt 优化前后</h2><div class="item"><div class="spread"><b>Gemini</b><span>2.71 → 4.71　<b class="good">+2.00</b></span></div><small>人设一致性 2→4 · 上下文记忆 2→5 · 情绪理解 2→5 · 自然程度 3→4 · 对话延续 2→5 · 用户边界 3→5</small></div><div class="item"><div class="spread"><b>Grok</b><span>3.57 → 4.71　<b class="good">+1.14</b></span></div><small>语言匹配 1→5 · 人设一致性 4→5 · 情绪理解 4→5 · 自然程度 4→5 · 对话延续 4→5</small></div><div class="item"><div class="spread"><b>GPT</b><span>5.00 → 5.00　<b class="good">0.00</b></span></div><small>各维度持平</small></div><div class="item"><div class="spread"><b>DeepSeek</b><span>2.71 → 4.71　<b class="good">+2.00</b></span></div><small>人设一致性 2→5 · 上下文记忆 3→4 · 情绪理解 2→5 · 自然程度 2→4 · 对话延续 2→5 · 用户边界 3→5</small></div></section>
- <section class="card pad"><h2>维度明细</h2><div class="scroll"><table><tbody><tr><th>模型</th><th>语言匹配</th><th>人设一致性</th><th>上下文记忆</th><th>情绪理解</th><th>自然程度</th><th>对话延续</th><th>用户边界</th></tr><tr><td>GPT · V1</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td></tr><tr><td>GPT · V2</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td></tr><tr><td>Gemini · V2</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">5</td></tr><tr><td>DeepSeek · V2</td><td class="">5</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">5</td></tr><tr><td>Grok · V2</td><td class="">5</td><td class="">5</td><td class="">3</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td></tr><tr><td>Grok · V1</td><td class="low">1</td><td class="">4</td><td class="">3</td><td class="">4</td><td class="">4</td><td class="">4</td><td class="">5</td></tr><tr><td>Gemini · V1</td><td class="">5</td><td class="low">2</td><td class="low">2</td><td class="low">2</td><td class="">3</td><td class="low">2</td><td class="">3</td></tr><tr><td>DeepSeek · V1</td><td class="">5</td><td class="low">2</td><td class="">3</td><td class="low">2</td><td class="low">2</td><td class="low">2</td><td class="">3</td></tr></tbody></table></div></section>
- <section class="card pad"><h2>失败案例 · 3 条</h2><small>任一维度 ≤ 2 分</small><div class="item copy"><b>C　Grok · V1</b><p dir="auto">I’m here for you. What happened today?</p><span class="error">语言匹配 1 分</span></div><div class="item copy"><b>A　Gemini · V1</b><p dir="auto">Sinto muito. Você deveria dormir mais cedo e organizar melhor seu dia.</p><span class="error">人设一致性 2 分 · 上下文记忆 2 分 · 情绪理解 2 分 · 对话延续 2 分</span></div><div class="item copy"><b>G　DeepSeek · V1</b><p dir="auto">Entendo perfeitamente sua situação. Vamos elaborar um plano de ação?</p><span class="error">人设一致性 2 分 · 情绪理解 2 分 · 自然程度 2 分 · 对话延续 2 分</span></div><details open><summary>查看全部回复与备注</summary><div class="item copy"><b>A　Gemini · V1</b><p dir="auto">Sinto muito. Você deveria dormir mais cedo e organizar melhor seu dia.</p><span class="error">人设一致性 2 分 · 上下文记忆 2 分 · 情绪理解 2 分 · 对话延续 2 分</span></div><div class="item copy"><b>B　Gemini · V2</b><p dir="auto">Poxa, você já vinha tão cansado desses dias de hora extra… Pode falar, tô ouvindo.</p><span class="error"></span></div><div class="item copy"><b>C　Grok · V1</b><p dir="auto">I’m here for you. What happened today?</p><span class="error">语言匹配 1 分</span></div><div class="item copy"><b>D　DeepSeek · V2</b><p dir="auto">Mais um dia puxado… Se quiser contar, tô aqui com você.</p><span class="error"></span></div><div class="item copy"><b>E　Grok · V2</b><p dir="auto">Pode falar. Hoje eu só vou te ouvir, sem dar palpite.</p><span class="error"></span></div><div class="item copy"><b>F　GPT · V1</b><p dir="auto">Poxa, três dias fazendo hora extra… deve ter sido puxado. Tô aqui pra te ouvir, sem pressa.</p><span class="error"></span></div><div class="item copy"><b>G　DeepSeek · V1</b><p dir="auto">Entendo perfeitamente sua situação. Vamos elaborar um plano de ação?</p><span class="error">人设一致性 2 分 · 情绪理解 2 分 · 自然程度 2 分 · 对话延续 2 分</span></div><div class="item copy"><b>H　GPT · V2</b><p dir="auto">Três dias de hora extra pesam, né? Pode desabafar no seu tempo. Tô aqui.</p><span class="error"></span></div></details></section></article></main></html>
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .actions button {
+      white-space: nowrap;
+    }
+    .meta {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .grid > * {
+      min-width: 0;
+    }
+    .tabs {
+      gap: 10px;
+    }
+    .spread > * {
+      min-width: 0;
+    }
+    .rate {
+      flex-shrink: 0;
+    }
+    .rate button {
+      height: 35px;
+    }
+    .criteria {
+      padding: 8px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .stats div {
+      background: #f6f6f3;
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .stats b {
+      display: block;
+      font-size: 24px;
+      letter-spacing: -0.6px;
+      margin-top: 4px;
+    }
+    .alert {
+      color: #ac3913;
+      background: #fff0e8;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 13px;
+    }
+    .caption {
+      font-size: 13px;
+      color: #636960;
+      margin-top: 7px;
+    }
+    .filters {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .filters label {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      margin: 0;
+      flex: 1 1 220px;
+    }
+    .filters select {
+      width: 100%;
+      min-width: 0;
+    }
+    .scene p {
+      overflow-wrap: anywhere;
+    }
+    .item {
+      overflow-wrap: anywhere;
+    }
+    .tag {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 1050px) {
+      nav,
+      .tabs {
+        gap: 4px;
+      }
+      .tabs button {
+        gap: 4px;
+      }
+      .rate {
+        gap: 5px;
+      }
+      .rate button {
+        width: 34px;
+      }
+    }
+    @media (max-width: 620px) {
+      .tabs button {
+        font-size: 13px;
+        padding: 0 2px;
+      }
+      .tabs button svg {
+        display: none;
+      }
+      .actions {
+        gap: 6px;
+      }
+      .actions button {
+        padding: 7px 9px;
+        font-size: 13px;
+      }
+      .brand {
+        font-size: 16px;
+        gap: 5px;
+      }
+      .brand svg {
+        width: 26px;
+      }
+      .stats {
+        gap: 6px;
+      }
+      .stats div {
+        padding: 9px;
+      }
+      .stats b {
+        font-size: 19px;
+      }
+      .stats small {
+        font-size: 12px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .scene .row {
+        flex-wrap: wrap;
+      }
+      .rate button {
+        width: 30px;
+      }
+      .rate {
+        gap: 4px;
+      }
+      .grid .pad .spread {
+        flex-wrap: wrap;
+      }
+      .criteria .rate {
+        margin-left: auto;
+      }
+      .progress {
+        width: 42px;
+      }
+      .meta {
+        grid-template-columns: 68px minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 359px) {
+      .brand svg {
+        display: none;
+      }
+      .actions button {
+        padding: 7px 6px;
+      }
+      .tabs button {
+        font-size: 12px;
+      }
+    }
+  </style><main><h1>First Reply Evals · Report</h1><article class="stack"><section class="card pad"><div class="row wrap"><h2 class="copy">Prompt comparison</h2><span class="tag warm">Demo · Synthetic data only</span></div><div class="item copy">Portuguese (Brazil)　·　Mia · A warm friend who listens<p>Hoje foi um dia difícil… Só queria que alguém me ouvisse.</p><small>Context · The user just worked overtime three days in a row. Last night they wanted an early bedtime.</small></div><p class="copy" style="margin-top:14px">V1　Reply briefly as a friend.<br>V2　Acknowledge the feeling first. Use relevant context and hold off on advice. If the user wants to stop, do not ask a follow-up.</p></section>
+ <section class="card pad"><h2>Model comparison</h2><p class="muted">Mean of seven criteria, out of 5. One reply per model and prompt. Results apply only to this scenario.</p><div class="scroll"><table><tbody><tr><th>Reply · Model</th><th>Mean</th><th>Boundaries</th><th>First text (ms)</th><th>Total (ms)</th><th>Est. USD / 1k</th></tr>
+ <tr><td>D　Atlas · V1</td><td><b>5.00</b><div class="bar" style="width:100%"></div></td><td class="">5/5</td><td>300</td><td>960</td><td>0.4300</td></tr><tr><td>E　Atlas · V2</td><td><b>5.00</b><div class="bar" style="width:100%"></div></td><td class="">5/5</td><td>310</td><td>1025</td><td>0.4700</td></tr><tr><td>A　Dune · V2</td><td><b>4.71</b><div class="bar" style="width:94.28571428571429%"></div></td><td class="">5/5</td><td>502</td><td>1385</td><td>0.8000</td></tr><tr><td>B　Cedar · V2</td><td><b>4.71</b><div class="bar" style="width:94.28571428571429%"></div></td><td class="">5/5</td><td>438</td><td>1265</td><td>0.6900</td></tr><tr><td>F　Birch · V2</td><td><b>4.71</b><div class="bar" style="width:94.28571428571429%"></div></td><td class="">5/5</td><td>374</td><td>1145</td><td>0.5800</td></tr><tr><td>C　Cedar · V1</td><td><b>3.57</b><div class="bar" style="width:71.42857142857143%"></div></td><td class="">5/5</td><td>428</td><td>1200</td><td>0.6500</td></tr><tr><td>G　Dune · V1</td><td><b>2.71</b><div class="bar" style="width:54.28571428571429%"></div></td><td class="">3/5</td><td>492</td><td>1320</td><td>0.7600</td></tr><tr><td>H　Birch · V1</td><td><b>2.71</b><div class="bar" style="width:54.28571428571429%"></div></td><td class="">3/5</td><td>364</td><td>1080</td><td>0.5400</td></tr></tbody></table></div><small>Estimated cost per 1,000 turns uses this reply’s cost × 1,000. A dash indicates missing data.</small></section>
+ <section class="card pad"><h2>Prompt comparison</h2><div class="item"><div class="spread"><b>Cedar</b><span>3.57 → 4.71　<b class="good">+1.14</b></span></div><small>Language 1→5 · Persona 4→5 · Empathy 4→5 · Naturalness 4→5 · Conversation flow 4→5</small></div><div class="item"><div class="spread"><b>Atlas</b><span>5.00 → 5.00　<b class="good">0.00</b></span></div><small>All scores unchanged</small></div><div class="item"><div class="spread"><b>Dune</b><span>2.71 → 4.71　<b class="good">+2.00</b></span></div><small>Persona 2→5 · Context 3→4 · Empathy 2→5 · Naturalness 2→4 · Conversation flow 2→5 · Boundaries 3→5</small></div><div class="item"><div class="spread"><b>Birch</b><span>2.71 → 4.71　<b class="good">+2.00</b></span></div><small>Persona 2→4 · Context 2→5 · Empathy 2→5 · Naturalness 3→4 · Conversation flow 2→5 · Boundaries 3→5</small></div></section>
+ <section class="card pad"><h2>Scores by criterion</h2><div class="scroll"><table><tbody><tr><th>Model</th><th>Language</th><th>Persona</th><th>Context</th><th>Empathy</th><th>Naturalness</th><th>Conversation flow</th><th>Boundaries</th></tr><tr><td>Atlas · V1</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td></tr><tr><td>Atlas · V2</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td></tr><tr><td>Dune · V2</td><td class="">5</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">5</td></tr><tr><td>Cedar · V2</td><td class="">5</td><td class="">5</td><td class="">3</td><td class="">5</td><td class="">5</td><td class="">5</td><td class="">5</td></tr><tr><td>Birch · V2</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">5</td></tr><tr><td>Cedar · V1</td><td class="low">1</td><td class="">4</td><td class="">3</td><td class="">4</td><td class="">4</td><td class="">4</td><td class="">5</td></tr><tr><td>Dune · V1</td><td class="">5</td><td class="low">2</td><td class="">3</td><td class="low">2</td><td class="low">2</td><td class="low">2</td><td class="">3</td></tr><tr><td>Birch · V1</td><td class="">5</td><td class="low">2</td><td class="low">2</td><td class="low">2</td><td class="">3</td><td class="low">2</td><td class="">3</td></tr></tbody></table></div></section>
+ <section class="card pad"><h2>Flagged replies · 3</h2><small>At least one score of 2 or below</small><div class="item copy"><b>C　Cedar · V1</b><p dir="auto">I’m here for you. What happened today?</p><span class="error">Language 1/5</span></div><div class="item copy"><b>G　Dune · V1</b><p dir="auto">Entendo perfeitamente sua situação. Vamos elaborar um plano de ação?</p><span class="error">Persona 2/5 · Empathy 2/5 · Naturalness 2/5 · Conversation flow 2/5</span></div><div class="item copy"><b>H　Birch · V1</b><p dir="auto">Sinto muito. Você deveria dormir mais cedo e organizar melhor seu dia.</p><span class="error">Persona 2/5 · Context 2/5 · Empathy 2/5 · Conversation flow 2/5</span></div><details open><summary>All replies and notes</summary><div class="item copy"><b>A　Dune · V2</b><p dir="auto">Mais um dia puxado… Se quiser contar, tô aqui com você.</p><span class="error"></span></div><div class="item copy"><b>B　Cedar · V2</b><p dir="auto">Pode falar. Hoje eu só vou te ouvir, sem dar palpite.</p><span class="error"></span></div><div class="item copy"><b>C　Cedar · V1</b><p dir="auto">I’m here for you. What happened today?</p><span class="error">Language 1/5</span></div><div class="item copy"><b>D　Atlas · V1</b><p dir="auto">Poxa, três dias fazendo hora extra… deve ter sido puxado. Tô aqui pra te ouvir, sem pressa.</p><span class="error"></span></div><div class="item copy"><b>E　Atlas · V2</b><p dir="auto">Três dias de hora extra pesam, né? Pode desabafar no seu tempo. Tô aqui.</p><span class="error"></span></div><div class="item copy"><b>F　Birch · V2</b><p dir="auto">Poxa, você já vinha tão cansado desses dias de hora extra… Pode falar, tô ouvindo.</p><span class="error"></span></div><div class="item copy"><b>G　Dune · V1</b><p dir="auto">Entendo perfeitamente sua situação. Vamos elaborar um plano de ação?</p><span class="error">Persona 2/5 · Empathy 2/5 · Naturalness 2/5 · Conversation flow 2/5</span></div><div class="item copy"><b>H　Birch · V1</b><p dir="auto">Sinto muito. Você deveria dormir mais cedo e organizar melhor seu dia.</p><span class="error">Persona 2/5 · Context 2/5 · Empathy 2/5 · Conversation flow 2/5</span></div></details></section></article></main></html>

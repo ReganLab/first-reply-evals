@@ -58,3 +58,17 @@ test("provider rejection and incomplete streams", async () => {
     ),
   );
 });
+test("localize provider instructions without modifying the message", async () => {
+  for (const ui of ["en", "zh"]) {
+    await generate("OPENAI", { ...fixture, ui }, "test", (url, opts) => {
+      const { messages } = JSON.parse(opts.body);
+      assert.equal(
+        messages[0].content,
+        ui === "en"
+          ? "test\nPersona: 朋友\nTarget language: 中文\nContext: "
+          : "test\n角色：朋友\n目标语言：中文\n对话背景：",
+      );
+      return fake(url, opts);
+    });
+  }
+});
